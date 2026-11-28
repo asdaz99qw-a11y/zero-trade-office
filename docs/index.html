@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#fff7ea" />
+  <meta name="description" content="零界 Ø TRADE AI 員工 3D 虛擬辦公室：以定時快照呈現 10 位 AI 員工目前的工作狀態。" />
+  <title>零界 Ø TRADE AI 員工 3D 虛擬辦公室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23D4AF37' font-family='sans-serif'%3E%C3%98%3C/text%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-CfjNw18J.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-GV2XexTq.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage"></canvas>
+
+    <header id="topbar">
+      <div class="title-row">
+        <h1><span class="logo">Ø</span>零界 Ø TRADE · AI 員工辦公室</h1>
+        <span id="sampleBadge" class="badge-sample" hidden>範例資料</span>
+      </div>
+      <div class="meta-row">
+        <span id="updatedAt">最後更新時間（台北時間）：--</span>
+        <span class="note">狀態為定時快照，非即時</span>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden>狀態資料暫時無法載入</div>
+
+    <div id="labels"></div>
+
+    <div id="legend">
+      <span><i class="dot working"></i>工作中</span>
+      <span><i class="dot scheduled"></i>排程中</span>
+      <span><i class="dot idle"></i>待命</span>
+    </div>
+
+    <div id="fab">
+      <button id="btnList" type="button" aria-label="員工列表">👥 員工</button>
+      <button id="btnCredits" type="button" aria-label="素材授權">素材授權</button>
+    </div>
+
+    <aside id="card" class="card" aria-hidden="true" role="dialog" aria-label="員工資訊">
+      <div class="grab"></div>
+      <button id="cardClose" class="close" type="button" aria-label="關閉">×</button>
+      <div class="card-body" id="cardBody"></div>
+    </aside>
+
+    <aside id="drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-head"><strong>員工列表</strong><button id="drawerClose" class="close" type="button" aria-label="關閉">×</button></div>
+      <ul id="drawerList"></ul>
+    </aside>
+
+    <div id="credits" class="modal" aria-hidden="true">
+      <div class="modal-box">
+        <div class="drawer-head"><strong>素材授權</strong><button id="creditsClose" class="close" type="button" aria-label="關閉">×</button></div>
+        <div class="modal-scroll" id="creditsBody"></div>
+      </div>
+    </div>
+
+    <div id="nogl" class="nogl" hidden>
+      <div>
+        <div class="big">Ø</div>
+        <h2>你的瀏覽器暫時無法顯示 3D 辦公室</h2>
+        <p>請改用較新版本的 Chrome、Safari 或 Edge，並確認已開啟硬體加速（WebGL）。</p>
+      </div>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="load-inner">
+        <div class="load-logo">Ø</div>
+        <div class="load-title">零界 Ø TRADE</div>
+        <div class="load-sub">AI 員工辦公室準備中…</div>
+        <div class="bar"><div id="loadBar"></div></div>
+        <div id="loadText" class="load-text">0%</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
