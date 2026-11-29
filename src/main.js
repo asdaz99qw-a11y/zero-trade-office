@@ -30,16 +30,16 @@ async function boot() {
   if (!hasWebGL()) { $('loading').hidden = true; $('loading').style.display = 'none'; $('nogl').hidden = false; return; }
 
   const canvas = $('stage');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.setClearColor(0x070606);
+  renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x070606);
+  scene.background = null; // 背景由 CSS 漸層提供（不增加 draw call）
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 90);
 
   scene.add(new THREE.HemisphereLight(0xfff1de, 0x4a3a2c, 2.3));

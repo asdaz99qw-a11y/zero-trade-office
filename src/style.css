@@ -6,7 +6,11 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#070606;color:var(--ink);overscroll-behavior:none}
-#app{position:fixed;inset:0;overflow:hidden;background:#070606}
+#app{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(ellipse 95% 30% at 50% 3%,rgba(217,176,74,.28),rgba(217,176,74,0) 72%),
+  radial-gradient(ellipse 100% 26% at 50% 99%,rgba(217,176,74,.32),rgba(217,176,74,0) 72%),
+  radial-gradient(ellipse 85% 40% at 50% 52%,rgba(150,108,32,.32),rgba(150,108,32,0) 75%),
+  linear-gradient(180deg,#100c07 0%,#0a0806 50%,#120d07 100%)}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #vignette{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 52%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
 button{font:inherit;cursor:pointer}

@@ -283,7 +283,7 @@ export function buildOffice() {
     }
   }
   plant(x0 + 0.55, z0 + 0.6, 1.5, false);
-  plant(x1 - 0.5, z1 - 0.5, 1.35, true);
+  plant(x1 - 0.65, z1 - 0.7, 1.05, true);
   plant(x0 + 0.5, 0.0, 1.1, false);
 
   // ----- 座位配置 -----
@@ -359,7 +359,7 @@ export function buildOffice() {
     seats.push({ id: emp.id, pos, ry, desk: { w: 1.56, d: 1.56 } });
   });
   // 地面陰影
-  blobList.push([0, dzc, 2.9, dzl + 1.0, 0], [-1.4, -2.9, 3.4, 1.8, 0], [x0 + 0.5, 3.55, 1.2, 1.4, 0], [x0 + 0.55, z0 + 0.6, 1.3, 1.3, 0], [x1 - 0.5, z1 - 0.5, 1.2, 1.2, 0]);
+  blobList.push([0, dzc, 2.9, dzl + 1.0, 0], [-1.4, -2.9, 3.4, 1.8, 0], [x0 + 0.5, 3.55, 1.2, 1.4, 0], [x0 + 0.55, z0 + 0.6, 1.3, 1.3, 0], [x1 - 0.65, z1 - 0.7, 1.0, 1.0, 0]);
   for (const [bx, bz, bw, bd] of blobList) blobs.g(planeUV(new THREE.PlaneGeometry(bw, bd), { u0: 0, u1: 1, v0: 0, v1: 1 }), null, M(bx, 0.014, bz, -Math.PI / 2));
 
   // ----- 組裝 mesh -----
