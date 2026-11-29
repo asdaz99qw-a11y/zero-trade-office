@@ -68,10 +68,20 @@ async function boot() {
     for (const x of [x0, x1]) for (const z of [z0]) for (const y of [0, h + 0.1]) PTS_P.push(new THREE.Vector3(x, y, z));
     PTS_P.push(new THREE.Vector3(x0, h + 0.1, zf), new THREE.Vector3(x0, 0, zf), new THREE.Vector3(x1 - xi, 0, zf), new THREE.Vector3(x1, 0, z0 + 3)); }
   const tmpCam = new THREE.PerspectiveCamera(36, 1, 0.1, 90);
-  function overviewPose(aspect) {
-    const portrait = aspect < 0.9;
-    // 由前右上方俯視的等角視角（看得到窗、招牌、長桌與 CEO）
-    const yaw = portrait ? 0.28 : 0.74, pitch = portrait ? 0.8 : 0.55;
+  // 版面模式：desktop（原本取景）／portrait（直式手機）／landscape（橫式手機，高度很矮）
+  function layoutMode(w, h) {
+    if (h <= 520 && w > h) return 'landscape';
+    if (w / h < 0.9) return 'portrait';
+    return 'desktop';
+  }
+  // 各模式的取景參數：yaw/pitch、可用的 NDC 取景框（避開標題列與底部按鈕）
+  const FRAME = {
+    portrait: { yaw: 0.07, pitch: 1.0, XL: 0.98, YT: 0.70, YB: -0.72 },
+    landscape: { yaw: 0.74, pitch: 0.6, XL: 0.97, YT: 0.80, YB: -0.97 },
+  };
+  function overviewPose(aspect, mode = 'desktop') {
+    const fr = FRAME[mode];
+    const yaw = fr ? fr.yaw : 0.74, pitch = fr ? fr.pitch : 0.55;
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     const target = new THREE.Vector3(-0.2, 0.9, 0.0);
     tmpCam.aspect = aspect; tmpCam.fov = camera.fov; tmpCam.updateProjectionMatrix();
@@ -79,9 +89,9 @@ async function boot() {
       tmpCam.position.copy(tg).addScaledVector(dir, d);
       tmpCam.lookAt(tg); tmpCam.updateMatrixWorld(); tmpCam.matrixWorldInverse.copy(tmpCam.matrixWorld).invert();
     };
-    if (portrait) {
-      // 直式：讓房間包圍盒剛好填滿「標題列」與「底部按鈕」之間的區域，並置中
-      const XL = 0.98, YT = 0.70, YB = -0.72; // NDC 取景框
+    if (fr) {
+      // 讓取景點的包圍盒剛好填滿取景框，並置中
+      const { XL, YT, YB } = fr;
       const right = new THREE.Vector3(), up = new THREE.Vector3();
       const ext = () => {
         let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
@@ -92,9 +102,9 @@ async function boot() {
       for (let i = 0; i < 26; i++) {
         const d = (lo + hi) / 2;
         const tg = target.clone();
-        for (let k = 0; k < 3; k++) { // 平移目標點，使包圍盒置中於取景框
+        for (let k = 0; k < 3; k++) {
           place(d, tg);
-          const e = ext(), cx = (e.x0 + e.x1) / 2 - 0, cy = (e.y0 + e.y1) / 2 - (YT + YB) / 2;
+          const e = ext(), cx = (e.x0 + e.x1) / 2, cy = (e.y0 + e.y1) / 2 - (YT + YB) / 2;
           const hh = d * Math.tan(THREE.MathUtils.degToRad(tmpCam.fov / 2));
           right.setFromMatrixColumn(tmpCam.matrixWorld, 0); up.setFromMatrixColumn(tmpCam.matrixWorld, 1);
           tg.addScaledVector(right, cx * hh * aspect).addScaledVector(up, cy * hh);
@@ -121,15 +131,20 @@ async function boot() {
   }
 
   let overview = overviewPose(1);
+  let curMode = 'desktop';
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    overview = overviewPose(camera.aspect);
+    const mode = layoutMode(w, h);
+    if (mode !== curMode) { curMode = mode; userMoved = false; }
+    document.body.dataset.layout = mode;
+    overview = overviewPose(camera.aspect, mode);
     controls.maxDistance = overview.dist * 1.25;
     controls.minDistance = 1.8;
-    if (!state.selected && !userMoved) { camera.position.copy(overview.pos); controls.target.copy(overview.target); }
+    if (state.selected >= 0) { const p = closeupPose(state.selected); camera.position.copy(p.pos); controls.target.copy(p.target); fly = null; controls.enabled = true; }
+    else if (!userMoved) { camera.position.copy(overview.pos); controls.target.copy(overview.target); }
   }
   let userMoved = false;
   const state = { selected: -1 };
@@ -206,7 +221,8 @@ async function boot() {
     const visH = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const visW = visH * camera.aspect;
     const shift = new THREE.Vector3();
-    if (window.innerWidth >= 760) shift.add(new THREE.Vector3(1, 0, 0).applyQuaternion(tmpCam.quaternion).multiplyScalar(visW * 0.17));
+    if (curMode === 'landscape') shift.add(new THREE.Vector3(1, 0, 0).applyQuaternion(tmpCam.quaternion).multiplyScalar(visW * Math.min(0.26, (Math.min(window.innerWidth * 0.42, 360) / window.innerWidth) / 2)));
+    else if (window.innerWidth >= 760) shift.add(new THREE.Vector3(1, 0, 0).applyQuaternion(tmpCam.quaternion).multiplyScalar(visW * 0.17));
     else shift.add(new THREE.Vector3(0, 1, 0).applyQuaternion(tmpCam.quaternion).multiplyScalar(-visH * 0.2));
     return { pos: pos.add(shift), target: target.add(shift) };
   }
@@ -275,7 +291,7 @@ async function boot() {
     else if (!raf) { last = performance.now(); frame(); }
   });
   window.addEventListener('resize', resize);
-  window.addEventListener('orientationchange', () => setTimeout(resize, 200));
+  window.addEventListener('orientationchange', () => { setTimeout(resize, 120); setTimeout(resize, 450); });
   resize();
   camera.position.copy(overview.pos); controls.target.copy(overview.target); controls.update();
   frame();
