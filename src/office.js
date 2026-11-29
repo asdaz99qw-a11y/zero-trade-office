@@ -6,7 +6,7 @@ import {
   skylineTex, atlasTex, atlasCellUV,
 } from './textures.js';
 
-export const ROOM = { x0: -3.8, x1: 3.4, z0: -4.4, z1: 4.2, h: 3.2 };
+export const ROOM = { x0: -3.4, x1: 2.8, z0: -4.4, z1: 4.2, h: 3.2 };
 export const SEAT_H = 0.46;
 const DESK_TOP = 0.75;
 const GOLD = '#d9b04a';
@@ -175,7 +175,7 @@ export function buildOffice() {
   }
 
   // ----- 北牆：招牌 + 行情螢幕（共用貼圖）-----
-  const CX = 1.5;
+  const CX = 0.75;
   dark.box('#060504', 4.0, 1.15, 0.08, CX, 2.65, z0 + 0.075);
   glow.box(GL, 4.0, 0.025, 0.02, CX, 2.07, z0 + 0.12);
   glow.box('#8a6a22', 4.0, 0.012, 0.02, CX, 3.2 - 0.62 + 0.0, z0 + 0.12);
@@ -289,7 +289,7 @@ export function buildOffice() {
   // ----- 座位配置 -----
   const seats = [];
   const A_Z = [-1.3, -0.1, 1.1, 2.3], B_Z = [-1.9, -0.7, 0.5, 1.7, 2.9];
-  const layout = [{ x: -0.6, z: -3.75, ry: 0, ceo: true }];
+  const layout = [{ x: -1.4, z: -3.75, ry: 0, ceo: true }];
   A_Z.forEach((z) => layout.push({ x: -1.2, z, ry: Math.PI / 2 }));
   B_Z.forEach((z) => layout.push({ x: 1.2, z, ry: -Math.PI / 2 }));
   const MON = [3, 3, 2, 2, 3, 2, 3, 2, 3, 2];
@@ -315,13 +315,13 @@ export function buildOffice() {
   glow.box(GL, 0.012, 0.66, 0.012, 0.5, 0.38, 3.46);
   haloL.g(stripGeo(V(-0.7, 0.006, 3.5), V(0.7, 0.006, 3.5), V(0, 0, 1), 0.55).geo, new THREE.Color(0.7, 0.7, 0.7), M());
   // CEO 桌（更寬，靠北牆）
-  deskTop(-0.6, -2.915, 2.0, 0.83, [[-0.6, -3.33 + 0.003, 2.0, 0.012], [-1.6 + 0.003, -2.915, 0.012, 0.83]]);
-  dark.box('#120e0a', 1.9, 0.7, 0.1, -0.6, 0.35, -2.85);
-  dark.box('#1c1610', 0.44, 0.62, 0.7, -1.3, 0.32, -2.9);
-  dark.box('#1c1610', 0.44, 0.62, 0.7, 0.1, 0.32, -2.9);
-  glow.box(GL, 1.9, 0.014, 0.012, -0.6, 0.02, -2.495);
+  deskTop(-1.4, -2.915, 2.0, 0.83, [[-1.4, -3.33 + 0.003, 2.0, 0.012], [-2.4 + 0.003, -2.915, 0.012, 0.83]]);
+  dark.box('#120e0a', 1.9, 0.7, 0.1, -1.4, 0.35, -2.85);
+  dark.box('#1c1610', 0.44, 0.62, 0.7, -2.1, 0.32, -2.9);
+  dark.box('#1c1610', 0.44, 0.62, 0.7, -0.7, 0.32, -2.9);
+  glow.box(GL, 1.9, 0.014, 0.012, -1.4, 0.02, -2.495);
   // 桌上小物（金色）：CEO 桌上的名牌
-  gold.box('#', 0.22, 0.05, 0.02, -0.15, DESK_TOP + 0.03, -2.78, 0.0, -0.1);
+  gold.box('#', 0.22, 0.05, 0.02, -0.95, DESK_TOP + 0.03, -2.78, 0.0, -0.1);
 
   // 實例化物件
   const chairs = [], mons = [], kbs = [], lamps = [], tumblers = [];
@@ -359,7 +359,7 @@ export function buildOffice() {
     seats.push({ id: emp.id, pos, ry, desk: { w: 1.56, d: 1.56 } });
   });
   // 地面陰影
-  blobList.push([0, dzc, 2.9, dzl + 1.0, 0], [-0.6, -2.9, 3.4, 1.8, 0], [x0 + 0.5, 3.55, 1.2, 1.4, 0], [x0 + 0.55, z0 + 0.6, 1.3, 1.3, 0], [x1 - 0.5, z1 - 0.5, 1.2, 1.2, 0]);
+  blobList.push([0, dzc, 2.9, dzl + 1.0, 0], [-1.4, -2.9, 3.4, 1.8, 0], [x0 + 0.5, 3.55, 1.2, 1.4, 0], [x0 + 0.55, z0 + 0.6, 1.3, 1.3, 0], [x1 - 0.5, z1 - 0.5, 1.2, 1.2, 0]);
   for (const [bx, bz, bw, bd] of blobList) blobs.g(planeUV(new THREE.PlaneGeometry(bw, bd), { u0: 0, u1: 1, v0: 0, v1: 1 }), null, M(bx, 0.014, bz, -Math.PI / 2));
 
   // ----- 組裝 mesh -----

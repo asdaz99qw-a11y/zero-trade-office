@@ -87,17 +87,57 @@ export function initUI({ chars, onSelect, onClose }) {
   }
 
   const v = new THREE.Vector3();
+  // 名牌防重疊：螢幕空間的貪婪擺放（先放離鏡頭較近者），衝突時往上／往左右錯開，並以細引線連回角色
+  const NS = 'http://www.w3.org/2000/svg';
+  const leaders = document.createElementNS(NS, 'svg');
+  leaders.setAttribute('id', 'leaders');
+  labelBox.prepend(leaders);
+  const lines = EMPLOYEES.map(() => { const ln = document.createElementNS(NS, 'line'); leaders.append(ln); return ln; });
+  const cur = EMPLOYEES.map(() => ({ x: 0, y: 0, init: false }));
+  const GAP = 3;
+  window.addEventListener('resize', () => labels.forEach((l) => { l.w = 0; }));
   function updateLabels(camera, canvas, sel) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
+    const items = [];
     for (let i = 0; i < chars.length; i++) {
       v.copy(chars[i].anchor).project(camera);
       const l = labels[i];
-      if (v.z > 1 || v.z < -1) { l.b.style.display = 'none'; continue; }
+      if (v.z > 1 || v.z < -1) { l.b.style.display = 'none'; lines[i].style.display = 'none'; continue; }
       l.b.style.display = '';
-      l.b.style.transform = `translate(${((v.x * 0.5 + 0.5) * w).toFixed(1)}px,${((-v.y * 0.5 + 0.5) * h).toFixed(1)}px) translate(-50%,-100%)`;
-      l.b.style.zIndex = String(Math.round((1 - v.z) * 1000));
-      l.b.classList.toggle('sel', i === sel);
+      if (!l.w) { l.w = l.b.offsetWidth; l.h = l.b.offsetHeight; }
+      items.push({ i, ax: (v.x * 0.5 + 0.5) * w, ay: (-v.y * 0.5 + 0.5) * h, z: v.z });
     }
+    items.sort((p, q) => p.z - q.z); // 近者（z 小）先放
+    const placed = [];
+    const hit = (x, y, lw, lh) => placed.some((p) => Math.abs(p.x - x) < (p.w + lw) / 2 + GAP && Math.abs(p.y - y) < (p.h + lh) / 2 + GAP);
+    for (const it of items) {
+      const l = labels[it.i], lw = l.w || 70, lh = l.h || 24;
+      const half = lw / 2 + 4;
+      // 候選位置：名牌中心 = 錨點上方 lh/2 + 偏移
+      let best = null;
+      const stepY = lh + GAP, stepX = lw * 0.55;
+      search: for (let k = 0; k < 6; k++) {
+        for (const dx of k === 0 ? [0] : [0, -stepX, stepX, -2 * stepX, 2 * stepX]) {
+          const cx = Math.min(Math.max(it.ax + dx, half), w - half), cy = it.ay - lh / 2 - 2 - k * stepY;
+          if (!hit(cx, cy, lw, lh)) { best = { x: cx, y: cy }; break search; }
+        }
+      }
+      if (!best) best = { x: it.ax, y: it.ay - lh / 2 - 2 - 6 * stepY };
+      const c = cur[it.i];
+      if (!c.init) { c.x = best.x; c.y = best.y; c.init = true; } else { c.x += (best.x - c.x) * 0.35; c.y += (best.y - c.y) * 0.35; }
+      placed.push({ x: best.x, y: best.y, w: lw, h: lh }); // 以目標位置做碰撞，避免動畫中途重疊
+      l.b.style.transform = `translate(${c.x.toFixed(1)}px,${(c.y + lh / 2).toFixed(1)}px) translate(-50%,-100%)`;
+      l.b.style.zIndex = String(Math.round((1 - it.z) * 1000));
+      l.b.classList.toggle('sel', it.i === sel);
+      const ln = lines[it.i];
+      const off = Math.hypot(c.x - it.ax, (c.y + lh / 2) - it.ay);
+      if (off > 8) {
+        ln.style.display = '';
+        ln.setAttribute('x1', it.ax.toFixed(1)); ln.setAttribute('y1', it.ay.toFixed(1));
+        ln.setAttribute('x2', c.x.toFixed(1)); ln.setAttribute('y2', (c.y + lh / 2 - 2).toFixed(1));
+      } else ln.style.display = 'none';
+    }
+    for (let i = 0; i < chars.length; i++) if (!items.find((t) => t.i === i)) cur[i].init = false;
   }
 
   return {

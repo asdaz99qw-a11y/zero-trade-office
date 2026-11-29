@@ -62,23 +62,58 @@ async function boot() {
   // ---------- overview framing ----------
   const PTS = [];
   for (const x of [ROOM.x0, ROOM.x1 + 0.1]) for (const y of [0, ROOM.h + 0.1]) for (const z of [ROOM.z0, ROOM.z1 + 0.1]) PTS.push(new THREE.Vector3(x, y, z));
+  // 直式取景點：牆頂、後牆底、前方地板角（略內縮，允許裁掉平台最外緣的空地）
+  const PTS_P = [];
+  { const { x0, x1, z0, z1, h } = ROOM, zf = z1 - 1.3, xi = 0.5;
+    for (const x of [x0, x1]) for (const z of [z0]) for (const y of [0, h + 0.1]) PTS_P.push(new THREE.Vector3(x, y, z));
+    PTS_P.push(new THREE.Vector3(x0, h + 0.1, zf), new THREE.Vector3(x0, 0, zf), new THREE.Vector3(x1 - xi, 0, zf), new THREE.Vector3(x1, 0, z0 + 3)); }
   const tmpCam = new THREE.PerspectiveCamera(36, 1, 0.1, 90);
   function overviewPose(aspect) {
     const portrait = aspect < 0.9;
     // 由前右上方俯視的等角視角（看得到窗、招牌、長桌與 CEO）
-    const yaw = portrait ? 0.7 : 0.74, pitch = portrait ? 0.56 : 0.55;
+    const yaw = portrait ? 0.28 : 0.74, pitch = portrait ? 0.8 : 0.55;
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     const target = new THREE.Vector3(-0.2, 0.9, 0.0);
     tmpCam.aspect = aspect; tmpCam.fov = camera.fov; tmpCam.updateProjectionMatrix();
+    const place = (d, tg) => {
+      tmpCam.position.copy(tg).addScaledVector(dir, d);
+      tmpCam.lookAt(tg); tmpCam.updateMatrixWorld(); tmpCam.matrixWorldInverse.copy(tmpCam.matrixWorld).invert();
+    };
+    if (portrait) {
+      // 直式：讓房間包圍盒剛好填滿「標題列」與「底部按鈕」之間的區域，並置中
+      const XL = 0.98, YT = 0.70, YB = -0.72; // NDC 取景框
+      const right = new THREE.Vector3(), up = new THREE.Vector3();
+      const ext = () => {
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const p of PTS_P) { const n = p.clone().project(tmpCam); x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
+        return { x0, x1, y0, y1 };
+      };
+      let lo = 4, hi = 60, best = null;
+      for (let i = 0; i < 26; i++) {
+        const d = (lo + hi) / 2;
+        const tg = target.clone();
+        for (let k = 0; k < 3; k++) { // 平移目標點，使包圍盒置中於取景框
+          place(d, tg);
+          const e = ext(), cx = (e.x0 + e.x1) / 2 - 0, cy = (e.y0 + e.y1) / 2 - (YT + YB) / 2;
+          const hh = d * Math.tan(THREE.MathUtils.degToRad(tmpCam.fov / 2));
+          right.setFromMatrixColumn(tmpCam.matrixWorld, 0); up.setFromMatrixColumn(tmpCam.matrixWorld, 1);
+          tg.addScaledVector(right, cx * hh * aspect).addScaledVector(up, cy * hh);
+        }
+        place(d, tg);
+        const e = ext();
+        const ok = (e.x1 - e.x0) / 2 <= XL && (e.y1 - e.y0) / 2 <= (YT - YB) / 2;
+        if (ok) { hi = d; best = { d, tg: tg.clone() }; } else lo = d;
+      }
+      if (best) return { pos: best.tg.clone().addScaledVector(dir, best.d), target: best.tg, dist: best.d };
+    }
     let lo = 4, hi = 60;
     for (let i = 0; i < 24; i++) {
       const d = (lo + hi) / 2;
-      tmpCam.position.copy(target).addScaledVector(dir, d);
-      tmpCam.lookAt(target); tmpCam.updateMatrixWorld(); tmpCam.matrixWorldInverse.copy(tmpCam.matrixWorld).invert();
+      place(d, target);
       let ok = true;
       for (const p of PTS) {
         const n = p.clone().project(tmpCam);
-        if (Math.abs(n.x) > (portrait ? 1.0 : 0.8) || n.y > (portrait ? 0.62 : 0.72) || n.y < (portrait ? -0.62 : -0.78)) { ok = false; break; }
+        if (Math.abs(n.x) > 0.8 || n.y > 0.72 || n.y < -0.78) { ok = false; break; }
       }
       if (ok) hi = d; else lo = d;
     }
