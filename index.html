@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-  <meta name="theme-color" content="#fff7ea" />
+  <meta name="theme-color" content="#070606" />
   <meta name="description" content="零界 Ø TRADE AI 員工 3D 虛擬辦公室：以定時快照呈現 10 位 AI 員工目前的工作狀態。" />
   <title>零界 Ø TRADE AI 員工 3D 虛擬辦公室</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23D4AF37' font-family='sans-serif'%3E%C3%98%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23100d08'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23D4AF37' font-family='sans-serif'%3E%C3%98%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div id="app">
     <canvas id="stage"></canvas>
+    <div id="vignette"></div>
 
     <header id="topbar">
       <div class="title-row">
@@ -34,7 +35,7 @@
     </div>
 
     <div id="fab">
-      <button id="btnList" type="button" aria-label="員工列表">👥 員工</button>
+      <button id="btnList" type="button" aria-label="員工列表"><svg width="16" height="14" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><circle cx="7" cy="4" r="3.2"/><circle cx="14.5" cy="5" r="2.6"/><path d="M1 15c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6zM12.5 10.2c3.6-.4 6.5 1.3 6.5 4.8h-4.6c0-1.9-.7-3.5-1.9-4.8z"/></svg>員工</button>
       <button id="btnCredits" type="button" aria-label="素材授權">素材授權</button>
     </div>
 

@@ -119,8 +119,12 @@ function buildCredits(root) {
   item('Seed-san', 'VRM Public License 1.0', ['Seed-san model by VirtualCast, Inc.（依授權需標示作者）。', '授權允許再散布與修改。'], 'https://github.com/vrm-c/vrm-specification/tree/master/samples/Seed-san');
   item('VRM1_Constraint_Twist_Sample', 'VRM Public License 1.0', ['(c) 2022 pixiv Inc.', '授權允許再散布與修改。'], 'https://github.com/vrm-c/vrm-specification/tree/master/samples/VRM1_Constraint_Twist_Sample');
   item('修改說明', null, [
-    '角色貼圖已縮小為 512px、髮色與服裝顏色已重新染色，並加上程式產生的小配件（耳機、眼鏡、帽子、貓耳等）。',
+    '兩個 VRM 角色皆經修改：貼圖縮小為 512px；服裝改為深色西裝（炭灰／黑／海軍藍，每位略有不同）；髮色改為黑、深棕與一款赤褐的自然色；並以程式加上襯衫領口、領帶與翻領幾何（沿身體表面生成），以及低調的眼鏡與耳機。',
+    'Seed-san 的背包、機械手臂與腕部機械配件已隱藏；關閉 MToon 描邊。',
     '所有動作皆為程式即時運算（未使用 Mixamo 等動作資產）。',
-    '辦公室場景為本站自製的程序化幾何，未使用其他 3D 素材。',
+  ]);
+  item('自製場景', null, [
+    '辦公室、長桌、座椅、螢幕、盆栽、招牌「零界 Ø TRADE」、牆面螢幕、台北夜景窗景（含台北 101 剪影）與金色公牛雕像，全部是本站以 three.js 基本幾何體與 CanvasTexture 程序化自製，未使用其他 3D 模型或貼圖。',
+    '螢幕上的走勢圖與報價數字僅為示意，非即時行情，亦不構成任何投資建議。',
   ]);
 }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { VRMLoaderPlugin } from '@pixiv/three-vrm';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { SEAT_H } from './office.js';
 
 const MODEL_URL = { seed: 'models/seed-san.vrm', vrm1: 'models/vrm1-sample.vrm' };
@@ -39,6 +40,11 @@ export function loadModels(onProgress) {
   return Promise.all([one('seed'), one('vrm1')]).then(([seed, vrm1]) => ({ seed, vrm1 }));
 }
 
+// 隱藏的材質（Seed-san 的背包、手腕機械配件、發光元件）
+const HIDE_MATS = {
+  seed: ['backpack_metal', 'backpack_nm', 'backpack_plastic', 'armgear_plastic', 'robo_face', 'glass', 'green_emit', 'anim_logo', 'arm_mat', 'arm_plastic', 'wear_metal'],
+  vrm1: [],
+};
 const HEAD_MESHES = { seed: ['head', 'hair'], vrm1: ['Face', 'Hair'] };
 
 function prepareTemplate(vrm, key) {
@@ -48,7 +54,28 @@ function prepareTemplate(vrm, key) {
     o.frustumCulled = false;
     if (o.name.startsWith('robo_arm')) o.visible = false; // 非人形骨架的機械臂，不隨動畫，故隱藏
     if (Array.isArray(o.material)) o.material = o.material[0]; // 關閉 MToon 描邊（省一倍 draw call）
+    if (HIDE_MATS[key].includes(o.material && o.material.name)) o.visible = false; // 背包、機械配件
   });
+  if (key === 'seed') {
+    // 皮膚貼圖裡畫有青色手套指尖：把青色像素改為深炭灰
+    scene.traverse((o) => {
+      const m = o.isMesh && o.material;
+      if (!m || m.name !== 'body_bake' || !m.map || m.map.userData.recolored) return;
+      const old = m.map, img = old.image;
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height), a = d.data;
+      for (let i = 0; i < a.length; i += 4) {
+        const r = a[i], gg = a[i + 1], b = a[i + 2];
+        if (b > r + 25 && gg > r + 25 && Math.abs(gg - b) < 70) { a[i] = 30; a[i + 1] = 30; a[i + 2] = 34; }
+      }
+      g.putImageData(d, 0, 0);
+      const t = new THREE.CanvasTexture(c);
+      t.flipY = old.flipY; t.colorSpace = old.colorSpace; t.wrapS = old.wrapS; t.wrapT = old.wrapT; t.channel = old.channel; t.anisotropy = 4;
+      t.userData.recolored = true;
+      scene.traverse((q) => { if (q.isMesh && q.material && q.material.name === 'body_bake') { q.material.map = t; if (q.material.shadeMultiplyTexture === old) q.material.shadeMultiplyTexture = t; } });
+    });
+  }
   scene.updateMatrixWorld(true);
   const list = [];
   scene.traverse((o) => list.push(o));
@@ -83,95 +110,146 @@ function prepareTemplate(vrm, key) {
       }
     }
   }
+  const outfit = buildOutfit(scene, list, idx, wp);
   return {
-    key, vrm, idx, s, dy, hipsY: hips.y, headY: head.y,
+    key, vrm, idx, s, dy, hipsY: hips.y, outfit, headY: head.y,
     headTop: box.max.y - head.y, headR: Math.min(size.x, size.z) / 2 * 0.98, headCZ: ctr.z - head.z,
     headCY: ctr.y - head.y, headFront: box.max.z - head.z, headX: ctr.x - head.x, headBottom: box.min.y - head.y,
     blinks,
   };
 }
 
-// ---------- accessories ----------
-const lam = (c) => new THREE.MeshLambertMaterial({ color: c });
-function addAcc(group, type, tpl, color) {
-  const R = tpl.headR, top = tpl.headTop, cy = tpl.headCY, cz = tpl.headCZ, fz = tpl.headFront;
-  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, s = [1, 1, 1]) => {
-    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.set(...s); group.add(m); return m;
+
+// ---------- 西裝配件幾何（領口、領帶、翻領）：沿身體表面取樣，掛在 chest 骨 ----------
+function buildOutfit(scene, list, idx, wp) {
+  const targets = [];
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    const mn = (o.material && o.material.name) || '';
+    if (/hair/i.test(mn) || /hair/i.test(o.name)) return;
+    if (/eye|brow|mouth|lash/i.test(mn)) return;
+    targets.push(o);
+  });
+  const rc = new THREE.Raycaster();
+  const hitAt = (ox, oy, oz, dx, dy, dz) => {
+    rc.set(new THREE.Vector3(ox, oy, oz), new THREE.Vector3(dx, dy, dz)); rc.far = 5;
+    const h = rc.intersectObjects(targets, false);
+    return h.length ? h[0].point : null;
   };
-  const eyeY = tpl.headBottom + (top - tpl.headBottom) * 0.42;
-  switch (type) {
-    case 'headset': {
-      const m = lam('#2b2b33'), c = lam(color);
-      add(new THREE.TorusGeometry(R * 1.04, 0.012, 6, 20, Math.PI), m, 0, cy, cz);
-      for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), c, sx * R * 1.06, cy - 0.005, cz, 0, 0, Math.PI / 2);
-      add(new THREE.TorusGeometry(0.07, 0.006, 5, 10, Math.PI * 0.8), m, R * 1.0, cy - 0.04, cz + 0.02, Math.PI / 2, 0, 0.0);
-      add(new THREE.SphereGeometry(0.014, 8, 6), c, R * 0.9, cy - 0.065, fz - 0.01);
-      break;
-    }
-    case 'glasses': case 'glasses-sq': {
-      const m = lam(color), rad = 0.036;
-      for (const sx of [-1, 1]) {
-        if (type === 'glasses') add(new THREE.TorusGeometry(rad, 0.005, 6, 18), m, sx * 0.05, eyeY, fz + 0.004);
-        else add(new THREE.TorusGeometry(rad * 0.95, 0.005, 4, 4), m, sx * 0.05, eyeY, fz + 0.004, 0, 0, Math.PI / 4, [1.1, 0.8, 1]);
-        add(new THREE.CylinderGeometry(0.004, 0.004, R * 1.7, 4), m, sx * R * 0.96, eyeY, fz - R * 0.85 + 0.0, Math.PI / 2, 0, 0);
-      }
-      add(new THREE.CylinderGeometry(0.004, 0.004, 0.03, 4), m, 0, eyeY + 0.008, fz + 0.004, 0, 0, Math.PI / 2);
-      break;
-    }
-    case 'cap': {
-      const m = lam(color), r = R * 1.12;
-      add(new THREE.SphereGeometry(r, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), m, 0, top - r * 0.92 + 0.012, cz, 0, 0, 0, [1, 0.92, 1.06]);
-      add(new THREE.SphereGeometry(1, 14, 6), lam('#ffffff'), 0, top - r * 0.92 + 0.02, fz + 0.03, 0, 0, 0, [R * 0.78, 0.014, R * 0.62]);
-      add(new THREE.SphereGeometry(0.016, 8, 6), lam('#D4AF37'), 0, top + 0.004, cz);
-      break;
-    }
-    case 'cat': {
-      const m = lam(color), inner = lam('#ffd0e0');
-      add(new THREE.TorusGeometry(R * 1.04, 0.012, 6, 20, Math.PI), lam('#ffffff'), 0, cy, cz);
-      for (const sx of [-1, 1]) {
-        add(new THREE.ConeGeometry(0.05, 0.1, 4), m, sx * R * 0.62, top + 0.015, cz, 0, Math.PI / 4, sx * -0.28);
-        add(new THREE.ConeGeometry(0.03, 0.07, 4), inner, sx * R * 0.62, top + 0.005, cz + 0.014, 0, Math.PI / 4, sx * -0.28);
-      }
-      break;
-    }
-    case 'bunny': {
-      const m = lam(color), inner = lam('#ffc4d6');
-      add(new THREE.TorusGeometry(R * 1.04, 0.012, 6, 20, Math.PI), lam('#ffffff'), 0, cy, cz);
-      for (const sx of [-1, 1]) {
-        add(new THREE.CapsuleGeometry(0.03, 0.15, 4, 8), m, sx * R * 0.5, top + 0.1, cz, 0, 0, sx * -0.25);
-        add(new THREE.CapsuleGeometry(0.016, 0.1, 4, 8), inner, sx * R * 0.5, top + 0.1, cz + 0.02, 0, 0, sx * -0.25);
-      }
-      break;
-    }
-    case 'bow': {
-      const m = lam(color);
-      for (const sx of [-1, 1]) add(new THREE.ConeGeometry(0.045, 0.09, 8), m, sx * R * 0.55 + sx * 0.04, top - 0.03, cz + R * 0.35, 0, 0, sx * -Math.PI / 2 * 1.0);
-      add(new THREE.SphereGeometry(0.02, 8, 6), lam('#D4AF37'), R * 0.55, top - 0.03, cz + R * 0.35);
-      break;
-    }
-    case 'flower': {
-      const m = lam(color);
-      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; add(new THREE.SphereGeometry(0.022, 8, 6), m, R * 0.75 + Math.cos(a) * 0.03, top - 0.06 + Math.sin(a) * 0.03, fz - 0.06); }
-      add(new THREE.SphereGeometry(0.018, 8, 6), lam('#ffe14d'), R * 0.75, top - 0.06, fz - 0.05);
-      break;
-    }
-    case 'crown': {
-      const m = lam('#D4AF37');
-      add(new THREE.CylinderGeometry(R * 0.55, R * 0.6, 0.035, 12, 1, true), m, 0, top - 0.005, cz + 0.01).material.side = THREE.DoubleSide;
-      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; add(new THREE.ConeGeometry(0.014, 0.04, 6), m, Math.cos(a) * R * 0.55, top + 0.03, cz + 0.01 + Math.sin(a) * R * 0.55); }
-      add(new THREE.SphereGeometry(0.012, 8, 6), lam('#ff5c8a'), 0, top + 0.01, cz + R * 0.58);
-      break;
-    }
+  const N = wp('neck'), C = wp('chest'), Hp = wp('hips');
+  const u = Math.max(0.6, Math.min(1.6, (N.y - Hp.y) / 0.5));
+  const cx = N.x;
+  const frontZ = (x, y) => { const p = hitAt(x, y, 2, 0, 0, -1); return p ? p.z : N.z + 0.06; };
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const subdiv = (a, b, c, d, out) => {
+    if (d === 0) { out.push(a, b, c); return; }
+    const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+    subdiv(a, ab, ca, d - 1, out); subdiv(ab, b, bc, d - 1, out); subdiv(ca, bc, c, d - 1, out); subdiv(ab, bc, ca, d - 1, out);
+  };
+  const mk = (kind, tris, off, depth = 2) => {
+    const pts = [];
+    for (const t of tris) subdiv(t[0], t[1], t[2], depth, pts);
+    const arr = new Float32Array(pts.length * 3);
+    pts.forEach((q, i) => {
+      const x = cx + q[0] * u, y = N.y + q[1] * u;
+      arr[i * 3] = x - C.x; arr[i * 3 + 1] = y - C.y; arr[i * 3 + 2] = frontZ(x, y) + off * u - C.z;
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    g.computeVertexNormals();
+    return { kind, geo: g };
+  };
+  const P = (x, y) => [x, y];
+  const S = [-1, 1];
+  const parts = [];
+  parts.push(mk('shirt', [[P(-0.078, 0.012), P(0.078, 0.012), P(0, -0.25)]], 0.004));
+  for (const sg of S) {
+    const A = P(sg * 0.078, 0.012), B = P(sg * 0.15, 0.0), Cc = P(sg * 0.08, -0.31), Pp = P(sg * 0.004, -0.255);
+    parts.push(mk('lapel', [[A, B, Cc], [A, Cc, Pp]], 0.008));
   }
+  parts.push(mk('tie', [
+    [P(-0.017, 0.0), P(0.017, 0.0), P(0.013, -0.045)], [P(-0.017, 0.0), P(0.013, -0.045), P(-0.013, -0.045)],
+    [P(-0.013, -0.045), P(0.013, -0.045), P(0.027, -0.205)], [P(-0.013, -0.045), P(0.027, -0.205), P(0, -0.235)], [P(-0.013, -0.045), P(0, -0.235), P(-0.027, -0.205)],
+  ], 0.017, 1));
+  // 領口環
+  {
+    const y = N.y + 0.012 * u;
+    const f = hitAt(cx, y, 2, 0, 0, -1), b = hitAt(cx, y, -2, 0, 0, 1), sd = hitAt(cx + 1, y, N.z, -1, 0, 0);
+    const zf = f ? f.z : N.z + 0.05, zb = b ? b.z : N.z - 0.05;
+    const hw = sd ? Math.abs(sd.x - cx) : 0.05;
+    const g = new THREE.CylinderGeometry(1.0, 1.08, 0.04 * u, 18, 1, true).toNonIndexed();
+    g.applyMatrix4(new THREE.Matrix4().compose(
+      new THREE.Vector3(cx - C.x, y + 0.004 - C.y, (zf + zb) / 2 - C.z), new THREE.Quaternion(),
+      new THREE.Vector3(hw + 0.007, 1, (zf - zb) / 2 + 0.007)));
+    g.deleteAttribute('uv');
+    parts.push({ kind: 'ring', geo: g });
+  }
+  parts.forEach((p) => { if (p.geo.attributes.uv) p.geo.deleteAttribute('uv'); });
+  return parts;
 }
 
+function outfitMesh(parts, cols) {
+  const geos = [];
+  for (const p of parts) {
+    const c = cols[p.kind];
+    if (c == null) continue;
+    const g = p.geo.clone();
+    const col = new THREE.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { a[i * 3] = col.r; a[i * 3 + 1] = col.g; a[i * 3 + 2] = col.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+    geos.push(g);
+  }
+  const m = new THREE.Mesh(mergeGeometries(geos, false), new THREE.MeshLambertMaterial({
+    vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
+  }));
+  m.frustumCulled = false;
+  return m;
+}
+
+// ---------- accessories（僅保留低調的細框眼鏡與耳機）----------
+function addAcc(group, type, tpl, color) {
+  const R = tpl.headR, top = tpl.headTop, cy = tpl.headCY, cz = tpl.headCZ, fz = tpl.headFront;
+  const geos = [];
+  const add = (geo0, hex, x, y, z, rx = 0, ry = 0, rz = 0, s = [1, 1, 1]) => {
+    const g = geo0.toNonIndexed();
+    g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(...s)));
+    g.deleteAttribute('uv');
+    const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+    geos.push(g);
+  };
+  const eyeY = tpl.headBottom + (top - tpl.headBottom) * 0.42;
+  if (type === 'headset') {
+    const blk = '#141414', gd = '#d9b04a';
+    add(new THREE.TorusGeometry(R * 1.04, 0.012, 6, 20, Math.PI), blk, 0, cy, cz);
+    for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), blk, sx * R * 1.06, cy - 0.005, cz, 0, 0, Math.PI / 2);
+    for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.028, 0.028, 0.034, 12), gd, sx * R * 1.08, cy - 0.005, cz, 0, 0, Math.PI / 2);
+    add(new THREE.TorusGeometry(0.07, 0.006, 5, 10, Math.PI * 0.8), blk, R * 1.0, cy - 0.04, cz + 0.02, Math.PI / 2, 0, 0.0);
+    add(new THREE.SphereGeometry(0.014, 8, 6), blk, R * 0.9, cy - 0.065, fz - 0.01);
+  } else if (type === 'glasses') {
+    const rad = 0.034;
+    for (const sx of [-1, 1]) {
+      add(new THREE.TorusGeometry(rad, 0.0035, 5, 18), color, sx * 0.05, eyeY, fz + 0.004);
+      add(new THREE.CylinderGeometry(0.0028, 0.0028, R * 1.7, 4), color, sx * R * 0.96, eyeY, fz - R * 0.85, Math.PI / 2, 0, 0);
+    }
+    add(new THREE.CylinderGeometry(0.003, 0.003, 0.03, 4), color, 0, eyeY + 0.008, fz + 0.004, 0, 0, Math.PI / 2);
+  }
+  if (!geos.length) return;
+  const m = new THREE.Mesh(mergeGeometries(geos, false), new THREE.MeshLambertMaterial({ vertexColors: true }));
+  m.frustumCulled = false;
+  group.add(m);
+}
+
+const lam = (c) => new THREE.MeshLambertMaterial({ color: c });
 // ---------- mug ----------
 function makeMug() {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.085, 12), lam('#ffffff'));
-  const coffee = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.005, 12), lam('#6b3f22')); coffee.position.y = 0.04;
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.006, 6, 10, Math.PI), lam('#ffffff')); handle.rotation.z = -Math.PI / 2; handle.position.x = 0.04;
-  g.add(body, coffee, handle);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.085, 12), lam('#1b1815'));
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.0405, 0.0405, 0.008, 12), lam('#d9b04a')); rim.position.y = 0.038;
+  const coffee = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.005, 12), lam('#4a2a16')); coffee.position.y = 0.04;
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.006, 6, 10, Math.PI), lam('#1b1815')); handle.rotation.z = -Math.PI / 2; handle.position.x = 0.04;
+  g.add(body, rim, coffee, handle);
   g.visible = false;
   return g;
 }
@@ -233,20 +311,17 @@ const POSES = {
   },
   stretch(a, t, ph) {
     seated(a);
-    const p = 0.5 + 0.5 * Math.sin(t * 0.8 + ph);
-    putLR(a, 'UA', [0.0, 0, -0.0]);
-    putLR(a, 'UA', [0.1, 0, 1.15 + p * 0.35]);
-    putLR(a, 'LA', [0, 0, 0]);
-    putLR(a, 'Hand', [0, 0, 0]);
-    put(a, 'spine', [-0.1 - p * 0.08, 0, 0]); put(a, 'chest', [-0.12 - p * 0.1, 0, 0]);
-    put(a, 'neck', [-0.1, 0, 0]); put(a, 'head', [-0.15 - p * 0.1, 0, 0]);
+    // 沉穩的肩頸放鬆：手留在桌面，上身微微後仰、頭左右輕轉
+    const p = 0.5 + 0.5 * Math.sin(t * 0.7 + ph);
+    put(a, 'spine', [-0.03 - p * 0.03, 0, 0]); put(a, 'chest', [-0.03 - p * 0.03, 0, 0]);
+    put(a, 'neck', [-0.02, Math.sin(t * 0.7 + ph) * 0.12, 0]); put(a, 'head', [-0.03 - p * 0.04, Math.sin(t * 0.7 + ph) * 0.22, Math.sin(t * 0.7 + ph) * 0.05]);
   },
   relax(a, t, ph) {
     seated(a);
     putLR(a, 'UA', [-0.35, -0.3, -1.5]); putLR(a, 'LA', [0, -0.55, 0]); putLR(a, 'Hand', [1.0, 0, 0]);
-    put(a, 'spine', [-0.1, 0, 0]); put(a, 'chest', [-0.06, 0, 0]);
-    put(a, 'head', [-0.02, Math.sin(t * 0.6 + ph) * 0.5, Math.sin(t * 0.37 + ph) * 0.06]);
-    put(a, 'neck', [0.0, Math.sin(t * 0.6 + ph) * 0.2, 0]);
+    put(a, 'spine', [-0.04, 0, 0]); put(a, 'chest', [-0.03, 0, 0]);
+    put(a, 'head', [-0.02, Math.sin(t * 0.6 + ph) * 0.3, Math.sin(t * 0.37 + ph) * 0.04]);
+    put(a, 'neck', [0.0, Math.sin(t * 0.6 + ph) * 0.12, 0]);
   },
 };
 const POSE_NAMES = Object.keys(POSES);
@@ -255,6 +330,7 @@ const POSE_NAMES = Object.keys(POSES);
 const _E = new THREE.Euler(), _Qd = new THREE.Quaternion(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3();
 
 export function createCharacter(tpl, cfg, seat) {
+  cfg = { ...cfg, flat: ['huku_bake', 'body_nm', 'Tops_01_CLOTH', 'Bottoms_01_CLOTH', 'Shoes_01_CLOTH'] };
   const clone = SkeletonUtils.clone(tpl.vrm.scene);
   const holder = new THREE.Group();
   holder.add(clone);
@@ -262,19 +338,26 @@ export function createCharacter(tpl, cfg, seat) {
   const nodes = [];
   clone.traverse((o) => nodes.push(o));
 
-  // 材質：複製並染色
+  // 材質：複製並重新染色（深色西裝、自然髮色）
   const tint = (names, hex, shadeMul = 0.72) => {
     clone.traverse((o) => {
       if (!o.isMesh || !o.material || !names.includes(o.material.name)) return;
       const m = o.material.clone();
       m.name = o.material.name;
       m.color.set(hex);
+      if (cfg.flat && cfg.flat.includes(m.name)) {
+        m.map = null; m.normalMap = null; m.shadeMultiplyTexture = null; m.emissiveMap = null;
+        if (m.matcapFactor) m.matcapFactor.set(0, 0, 0);
+        if (m.parametricRimColorFactor) m.parametricRimColorFactor.set(0, 0, 0);
+        if (m.rimMultiplyTexture) m.rimMultiplyTexture = null;
+      }
       if (m.shadeColorFactor) m.shadeColorFactor.set(hex).multiplyScalar(shadeMul);
+      if (m.emissive) m.emissive.set(0x000000);
       o.material = m;
     });
   };
-  if (tpl.key === 'seed') { tint(['hair'], cfg.hair); tint(['huku_bake'], cfg.cloth); }
-  else { tint(['Hair_00_HAIR', 'HairBack_00_HAIR'], cfg.hair); tint(['Tops_01_CLOTH'], cfg.cloth); tint(['Bottoms_01_CLOTH'], cfg.bottom || cfg.cloth, 0.7); }
+  if (tpl.key === 'seed') { tint(['hair'], cfg.hair, 0.8); tint(['huku_bake'], cfg.suit, 0.8); tint(['body_nm'], cfg.sleeve || cfg.suit, 0.8); }
+  else { tint(['Hair_00_HAIR', 'HairBack_00_HAIR'], cfg.hair, 0.8); tint(['Tops_01_CLOTH'], cfg.suit, 0.8); tint(['Bottoms_01_CLOTH', 'Shoes_01_CLOTH'], cfg.bottom || cfg.suit, 0.8); }
 
   // 骨架資料
   const bones = KEYS.map((k) => {
@@ -292,8 +375,16 @@ export function createCharacter(tpl, cfg, seat) {
   const acc = new THREE.Group();
   acc.quaternion.copy(headB.rwqInv);
   headB.node.add(acc);
-  addAcc(acc, cfg.acc, tpl, cfg.accColor);
-  if (cfg.acc2) addAcc(acc, cfg.acc2, tpl, cfg.accColor2);
+  if (cfg.acc) addAcc(acc, cfg.acc, tpl, cfg.accColor);
+
+  // 襯衫領口、領帶、翻領（沿身體表面取樣，掛在 chest 骨）
+  const chestB = bones[IDX.chest];
+  const lighten = (hex, k) => '#' + new THREE.Color(hex).lerp(new THREE.Color('#ffffff'), k).getHexString();
+  const cols = { shirt: cfg.shirt || '#ece8df', ring: cfg.shirt || '#ece8df', collar: cfg.shirt || '#ece8df', lapel: lighten(cfg.suit, 0.06), tie: cfg.female ? null : cfg.tie };
+  if (cfg.female) { cols.ring = cols.collar = cols.shirt; }
+  const outfit = outfitMesh(tpl.outfit, cols);
+  outfit.quaternion.copy(chestB.rwqInv);
+  chestB.node.add(outfit);
 
   // blink
   const blinkMeshes = tpl.blinks.map((b) => ({ mesh: nodes[b.mi], index: b.index, weight: b.weight }));
