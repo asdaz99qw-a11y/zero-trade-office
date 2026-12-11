@@ -2,7 +2,7 @@
   'use strict';
   var DD={static:'靜態（固定）',trailing_eod:'收盤追蹤（EOD）',trailing_intraday:'盤中追蹤',dynamic:'動態（官網用語）'};
   var CUR={USD:'$',EUR:'€'};
-  var state={tab:'cfd',size:'',compare:[],plans:[]};
+  var state={tab:'cfd',size:'',compare:[],plans:[],fx:null};
   var $=function(id){return document.getElementById(id);};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function val(s){if(s==null||s===''){return '<span class="tbd">待查</span>';}var t=esc(s);return t.indexOf('待查')>=0?t.replace(/待查/g,'<span class="tbd">待查</span>'):t;}
@@ -13,7 +13,8 @@
   function priceText(p){if(p.price==null)return '<span class="tbd">待查</span>';var c=CUR[p.currency]||'';var n=Number(p.price);return c+(n%1?n.toFixed(2):n.toLocaleString('en-US'));}
   function cleanUrl(u){try{var x=new URL(u);['ref','aff','affiliate','affiliates','utm_source','utm_medium','utm_campaign','utm_term','utm_content','via','coupon'].forEach(function(k){x.searchParams.delete(k);});return x.toString();}catch(e){return '#';}}
   function host(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;}}
-  function tabPlans(){return state.plans.filter(function(p){return p.tab===state.tab;});}
+  function tabPlans(){return state.plans.filter(function(p){return p.tab===state.tab&&p.hidden!==true;});}
+  function usdPrice(p){if(p.price==null)return null;if(p.currency==='EUR'){return state.fx&&state.fx.rate?Number(p.price)*Number(state.fx.rate):null;}return Number(p.price);}
 
   function renderSizes(){
     var sizes=[];tabPlans().forEach(function(p){if(sizes.indexOf(p.size)<0)sizes.push(p.size);});
@@ -35,7 +36,7 @@
       if(state.size!==''&&String(p.size)!==String(state.size))return false;
       if(ph&&state.tab!=='futures'&&String(p.phases)!==ph)return false;
       if(dd&&p.dd_type!==dd)return false;
-      if(pr&&(p.price==null||p.price>Number(pr)))return false;
+      if(pr&&(usdPrice(p)==null||usdPrice(p)>Number(pr)))return false;
       if(fi&&p.firm!==fi)return false;
       if(fo&&fav.indexOf(p.id)<0)return false;
       return true;});
@@ -43,12 +44,12 @@
     function num(v,big){return v==null?(big?1e12:-1e12):Number(v);}
     list.sort(function(a,b){
       switch(s){
-        case 'price-desc':return num(b.price,false)-num(a.price,false);
+        case 'price-desc':return num(usdPrice(b),false)-num(usdPrice(a),false);
         case 'split-desc':return num(b.split_pct,false)-num(a.split_pct,false);
         case 'target-asc':return num(a.target_pct,true)-num(b.target_pct,true);
         case 'max-desc':return num(b.max_pct,false)-num(a.max_pct,false);
         case 'firm':return a.firm.localeCompare(b.firm)||a.size-b.size;
-        default:return num(a.price,true)-num(b.price,true);}
+        default:return num(usdPrice(a),true)-num(usdPrice(b),true);}
     });
     return list;
   }
@@ -60,7 +61,7 @@
     return '<article class="card'+(inCmp?' sel':'')+'" data-id="'+esc(p.id)+'">'+
       '<div class="c-top"><div><div class="firm">'+esc(p.firm)+'</div><div class="prog">'+esc(p.program)+(p.phases?(' · '+(p.phases===1?'一階段':'兩階段')):'')+'</div></div>'+
       '<button class="fav" type="button" data-fav="'+esc(p.id)+'" aria-pressed="'+isFav+'" aria-label="收藏">'+(isFav?'★':'☆')+'</button></div>'+
-      '<div class="price"><span class="size">'+sizeLabel(p.size)+'</span><b>'+priceText(p)+'</b><span class="bill">'+esc(p.billing||'')+'</span></div>'+
+      '<div class="price"><span class="size">'+sizeLabel(p.size)+'</span><b>'+priceText(p)+'</b><span class="bill">'+esc(p.billing||'')+'</span>'+(p.currency==='EUR'&&usdPrice(p)!=null?'<span class="approx">≈ US$'+Math.round(usdPrice(p))+'</span>':'')+'</div>'+
       (p.price_note?'<div class="prog">'+val(p.price_note)+'</div>':'')+
       '<div class="sub">風控規則</div><dl>'+
         '<dt>獲利目標</dt><dd>'+(tgt||val(''))+'</dd>'+
@@ -73,7 +74,7 @@
         '<dt>分潤比例</dt><dd>'+val(p.split)+'</dd>'+
         '<dt>首次出金</dt><dd>'+val(p.first_payout)+'</dd>'+
         '<dt>出金頻率</dt><dd>'+val(p.payout_freq)+'</dd></dl>'+
-      (p.notes?'<div class="note'+(alert?' alert':'')+'">'+esc(p.notes)+'</div>':'')+
+      (p.data_note?'<div class="note datanote">'+esc(p.data_note)+'</div>':'')+(p.notes?'<div class="note'+(alert?' alert':'')+'">'+esc(p.notes)+'</div>':'')+
       '<div class="src">官網來源（查核日期 '+esc(p.checked_at)+'，台北時間）：<br>'+srcs+'</div>'+
       '<div class="c-actions"><button class="btn cmpbtn" type="button" data-cmp="'+esc(p.id)+'" aria-pressed="'+inCmp+'">'+(inCmp?'✓ 已加入比較':'加入比較')+'</button></div>'+
     '</article>';
@@ -107,6 +108,7 @@
     $('fPhases').value='';$('fDd').value='';$('fFirm').value='';$('fPrice').value='';
     renderFilterOptions();renderSizes();render();
   }
+  function renderFx(){var f=state.fx,t=f&&f.rate?('排序用固定匯率：1 '+f.base+' = '+Number(f.rate).toFixed(4)+' '+f.quote+'（'+f.source_name.replace('（euro foreign exchange reference rates）','')+'，'+f.date+'）'):'匯率資料未載入，外幣價格不參與排序與價格篩選';['fxNote','fxNoteFoot'].forEach(function(id){var e=$(id);if(e){e.textContent=t+(f&&f.source_url?' ':'');if(f&&f.source_url){var a=document.createElement('a');a.href=f.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='來源';e.appendChild(a);}}});}
   document.addEventListener('click',function(e){
     var t=e.target.closest('button');if(!t)return;
     if(t.classList.contains('tab')){switchTab(t.dataset.tab);return;}
@@ -119,6 +121,6 @@
   });
   ['fPhases','fDd','fPrice','fFirm','fSort','fFav'].forEach(function(id){$(id).addEventListener('change',render);});
   fetch('./data/firms.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
-    state.plans=d.plans||[];switchTab('cfd');
+    state.plans=d.plans||[];state.fx=d.fx||null;renderFx();switchTab('cfd');
   }).catch(function(){$('cards').innerHTML='<div class="empty">資料暫時無法載入，請稍後再試。</div>';});
 })();

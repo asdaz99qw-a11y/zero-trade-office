@@ -1661,7 +1661,8 @@
    "size": 25000,
    "price": 490,
    "checked_at": "2026-12-12",
-   "id": "apex-trader-funding-eod-trail（standard）-25000"
+   "id": "apex-trader-funding-eod-trail（standard）-25000",
+   "hidden": true
   },
   {
    "tab": "futures",
@@ -1696,7 +1697,8 @@
    "size": 50000,
    "price": 599,
    "checked_at": "2026-12-12",
-   "id": "apex-trader-funding-eod-trail（standard）-50000"
+   "id": "apex-trader-funding-eod-trail（standard）-50000",
+   "hidden": true
   },
   {
    "tab": "futures",
@@ -1731,7 +1733,8 @@
    "size": 100000,
    "price": 1190,
    "checked_at": "2026-12-12",
-   "id": "apex-trader-funding-eod-trail（standard）-100000"
+   "id": "apex-trader-funding-eod-trail（standard）-100000",
+   "hidden": true
   },
   {
    "tab": "futures",
@@ -1766,7 +1769,8 @@
    "size": 150000,
    "price": 2190,
    "checked_at": "2026-12-12",
-   "id": "apex-trader-funding-eod-trail（standard）-150000"
+   "id": "apex-trader-funding-eod-trail（standard）-150000",
+   "hidden": true
   },
   {
    "tab": "futures",
@@ -2105,7 +2109,8 @@
    "size": 25000,
    "price": 116,
    "checked_at": "2026-12-12",
-   "id": "lucid-trading-lucidpro-25000"
+   "id": "lucid-trading-lucidpro-25000",
+   "data_note": "資料較少，以官網為準"
   },
   {
    "tab": "futures",
@@ -2138,7 +2143,8 @@
    "size": 50000,
    "price": 180,
    "checked_at": "2026-12-12",
-   "id": "lucid-trading-lucidpro-50000"
+   "id": "lucid-trading-lucidpro-50000",
+   "data_note": "資料較少，以官網為準"
   },
   {
    "tab": "futures",
@@ -2171,7 +2177,8 @@
    "size": 100000,
    "price": 272,
    "checked_at": "2026-12-12",
-   "id": "lucid-trading-lucidpro-100000"
+   "id": "lucid-trading-lucidpro-100000",
+   "data_note": "資料較少，以官網為準"
   },
   {
    "tab": "futures",
@@ -2204,7 +2211,17 @@
    "size": 150000,
    "price": 365,
    "checked_at": "2026-12-12",
-   "id": "lucid-trading-lucidpro-150000"
+   "id": "lucid-trading-lucidpro-150000",
+   "data_note": "資料較少，以官網為準"
   }
- ]
+ ],
+ "fx": {
+  "base": "EUR",
+  "quote": "USD",
+  "rate": 1.082,
+  "date": "2026-12-11",
+  "source_name": "歐洲央行參考匯率（euro foreign exchange reference rates）",
+  "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+  "note": "僅用於價格排序與價格篩選；卡片仍顯示原幣別價格"
+ }
 }
