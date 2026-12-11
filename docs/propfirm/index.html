@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070606">
+<meta name="description" content="零界 Ø TRADE 自營商方案比較工具：依帳戶規模查看風控規則與出金條件，CFD 與期貨分開比較。資料逐筆附官網來源與查核日期。">
+<title>自營商方案比較工具｜零界 Ø TRADE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23100d08'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23D4AF37' font-family='sans-serif'%3E%C3%98%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo">Ø</span><span>零界 Ø TRADE</span></div>
+    <h1>自營商方案比較工具</h1>
+    <p class="lead">三個步驟看懂一個方案：先定帳戶大小，再看會讓你出局的風控線，最後比拿到錢的條件。</p>
+    <p class="warn" role="note">⚠ 費用以官網結帳為準，非投資建議。本頁不含任何推薦或分潤連結，資料逐筆標註官網來源與查核日期。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="市場類型">
+    <button role="tab" class="tab" data-tab="cfd" aria-selected="true">CFD 型</button>
+    <button role="tab" class="tab" data-tab="futures" aria-selected="false">期貨型</button>
+  </nav>
+
+  <section class="panel step">
+    <h2><span class="num">1</span>帳戶規模</h2>
+    <div id="sizes" class="chips" aria-label="帳戶規模"></div>
+  </section>
+
+  <section class="panel step">
+    <h2><span class="num">2</span>篩選與排序</h2>
+    <div class="filters">
+      <label>階段數
+        <select id="fPhases"><option value="">全部</option><option value="1">一階段</option><option value="2">兩階段</option></select>
+      </label>
+      <label>最大回撤類型
+        <select id="fDd"><option value="">全部</option></select>
+      </label>
+      <label>價格上限
+        <select id="fPrice"><option value="">不限</option><option value="100">100 以內</option><option value="200">200 以內</option><option value="300">300 以內</option><option value="500">500 以內</option><option value="1000">1,000 以內</option></select>
+      </label>
+      <label>公司
+        <select id="fFirm"><option value="">全部</option></select>
+      </label>
+      <label>排序
+        <select id="fSort">
+          <option value="price-asc">價格：低到高</option>
+          <option value="price-desc">價格：高到低</option>
+          <option value="split-desc">分潤比例：高到低</option>
+          <option value="target-asc">獲利目標（%）：低到高</option>
+          <option value="max-desc">最大回撤（%）：寬到窄</option>
+          <option value="firm">公司名稱</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="fFav"> 只看收藏</label>
+    </div>
+    <p class="hint" id="countLine"></p>
+  </section>
+
+  <section>
+    <h2 class="h2b"><span class="num">3</span>方案卡片 <small>勾選「加入比較」最多 4 個並排比較</small></h2>
+    <div id="cards" class="cards" aria-live="polite"></div>
+  </section>
+
+  <section id="compareSec" class="panel" hidden>
+    <div class="cmp-head"><h2>並排比較</h2><button id="cmpClose" class="btn ghost" type="button">收起</button></div>
+    <div class="cmp-scroll"><table id="cmpTable" class="cmp"></table></div>
+  </section>
+</main>
+
+<div id="tray" class="tray" hidden>
+  <span id="trayText"></span>
+  <button id="trayGo" class="btn" type="button">開始比較</button>
+  <button id="trayClear" class="btn ghost" type="button">清除</button>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="warn">費用以官網結帳為準，非投資建議。</p>
+    <p>本頁整理各公司官網或官方說明中心公開資訊，每張卡片附來源連結與查核日期（台北時間）。查不到官方說明的欄位標示「待查」。價格多為官網原價，促銷與折扣碼不列入；FTMO 以歐元標價，排序時未做匯率換算。</p>
+    <p>自營商評估帳戶多為模擬交易環境，規則可能隨時調整，下單購買前請以官網最新條款為準。</p>
+    <p class="muted">© 零界 Ø TRADE · 投資教育用途</p>
+  </div>
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>
