@@ -72,3 +72,5 @@ dd{margin:0}
 .note.datanote{border-left-color:#a89a78;color:#e6d9b5}
 .fx{color:var(--mut)}
 .fx a{margin-left:6px}
+
+.fsrc{margin-top:6px}.fsrc summary{cursor:pointer;color:var(--gold,#d4af37)}.fsrc .fs{margin-top:4px;line-height:1.5}

@@ -386,12 +386,13 @@
    "split_pct": 80,
    "first_payout": "Pro 帳戶啟用 14 天後",
    "payout_freq": "每 2 週",
-   "consistency": "官網未列",
+   "consistency": "待查（官網未公開：High Stakes 方案頁與規則 FAQ 均未列一致性規則）",
    "price_note": "官網另有 Classic 版，條件與價格不同；此處為頁面預設 NEW 版",
    "sources": [
     "https://the5ers.com/high-stakes/",
     "https://the5ers.com/faqs/what-is-the-drawdown-rule-for-high-stakes/",
-    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/"
+    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/",
+    "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
    ],
    "daily": "5%",
    "daily_pct": 5,
@@ -401,7 +402,13 @@
    "size": 5000,
    "price": 35,
    "checked_at": "2026-12-12",
-   "id": "the5ers-high-stakes（new-版）-5000"
+   "id": "the5ers-high-stakes（new-版）-5000",
+   "field_sources": {
+    "consistency": [
+     "https://the5ers.com/high-stakes/",
+     "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -422,12 +429,13 @@
    "split_pct": 80,
    "first_payout": "Pro 帳戶啟用 14 天後",
    "payout_freq": "每 2 週",
-   "consistency": "官網未列",
+   "consistency": "待查（官網未公開：High Stakes 方案頁與規則 FAQ 均未列一致性規則）",
    "price_note": "官網另有 Classic 版，條件與價格不同；此處為頁面預設 NEW 版",
    "sources": [
     "https://the5ers.com/high-stakes/",
     "https://the5ers.com/faqs/what-is-the-drawdown-rule-for-high-stakes/",
-    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/"
+    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/",
+    "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
    ],
    "daily": "5%",
    "daily_pct": 5,
@@ -437,7 +445,13 @@
    "size": 10000,
    "price": 69,
    "checked_at": "2026-12-12",
-   "id": "the5ers-high-stakes（new-版）-10000"
+   "id": "the5ers-high-stakes（new-版）-10000",
+   "field_sources": {
+    "consistency": [
+     "https://the5ers.com/high-stakes/",
+     "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -458,12 +472,13 @@
    "split_pct": 80,
    "first_payout": "Pro 帳戶啟用 14 天後",
    "payout_freq": "每 2 週",
-   "consistency": "官網未列",
+   "consistency": "待查（官網未公開：High Stakes 方案頁與規則 FAQ 均未列一致性規則）",
    "price_note": "官網另有 Classic 版，條件與價格不同；此處為頁面預設 NEW 版",
    "sources": [
     "https://the5ers.com/high-stakes/",
     "https://the5ers.com/faqs/what-is-the-drawdown-rule-for-high-stakes/",
-    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/"
+    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/",
+    "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
    ],
    "daily": "5%",
    "daily_pct": 5,
@@ -473,7 +488,13 @@
    "size": 25000,
    "price": 176,
    "checked_at": "2026-12-12",
-   "id": "the5ers-high-stakes（new-版）-25000"
+   "id": "the5ers-high-stakes（new-版）-25000",
+   "field_sources": {
+    "consistency": [
+     "https://the5ers.com/high-stakes/",
+     "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -494,12 +515,13 @@
    "split_pct": 80,
    "first_payout": "Pro 帳戶啟用 14 天後",
    "payout_freq": "每 2 週",
-   "consistency": "官網未列",
+   "consistency": "待查（官網未公開：High Stakes 方案頁與規則 FAQ 均未列一致性規則）",
    "price_note": "官網另有 Classic 版，條件與價格不同；此處為頁面預設 NEW 版",
    "sources": [
     "https://the5ers.com/high-stakes/",
     "https://the5ers.com/faqs/what-is-the-drawdown-rule-for-high-stakes/",
-    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/"
+    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/",
+    "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
    ],
    "daily": "4%",
    "daily_pct": 4,
@@ -509,7 +531,13 @@
    "size": 50000,
    "price": 249,
    "checked_at": "2026-12-12",
-   "id": "the5ers-high-stakes（new-版）-50000"
+   "id": "the5ers-high-stakes（new-版）-50000",
+   "field_sources": {
+    "consistency": [
+     "https://the5ers.com/high-stakes/",
+     "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -530,12 +558,13 @@
    "split_pct": 80,
    "first_payout": "Pro 帳戶啟用 14 天後",
    "payout_freq": "每 2 週",
-   "consistency": "官網未列",
+   "consistency": "待查（官網未公開：High Stakes 方案頁與規則 FAQ 均未列一致性規則）",
    "price_note": "官網另有 Classic 版，條件與價格不同；此處為頁面預設 NEW 版",
    "sources": [
     "https://the5ers.com/high-stakes/",
     "https://the5ers.com/faqs/what-is-the-drawdown-rule-for-high-stakes/",
-    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/"
+    "https://the5ers.com/faqs/withdrawals-everything-you-need-to-know/",
+    "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
    ],
    "daily": "4%",
    "daily_pct": 4,
@@ -545,7 +574,13 @@
    "size": 100000,
    "price": 405,
    "checked_at": "2026-12-12",
-   "id": "the5ers-high-stakes（new-版）-100000"
+   "id": "the5ers-high-stakes（new-版）-100000",
+   "field_sources": {
+    "consistency": [
+     "https://the5ers.com/high-stakes/",
+     "https://the5ers.com/faqs/what-are-the-general-rules-for-the-high-stakes-program/"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -566,7 +601,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "3 天（每階段；選 3% 每日虧損則無）",
-   "time_limit": "待查",
+   "time_limit": "無（官網：兩階段皆無時間限制；每 30 天需至少完成 1 筆交易）",
    "split": "週結 60%／雙週 80%／隨時申請 100%",
    "split_pct": 80,
    "first_payout": "週結：首筆交易 7 天後；雙週：14 天後",
@@ -580,7 +615,12 @@
    "size": 5000,
    "price": 39,
    "checked_at": "2026-12-12",
-   "id": "fundingpips-2-step-standard-5000"
+   "id": "fundingpips-2-step-standard-5000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -601,7 +641,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "3 天（每階段；選 3% 每日虧損則無）",
-   "time_limit": "待查",
+   "time_limit": "無（官網：兩階段皆無時間限制；每 30 天需至少完成 1 筆交易）",
    "split": "週結 60%／雙週 80%／隨時申請 100%",
    "split_pct": 80,
    "first_payout": "週結：首筆交易 7 天後；雙週：14 天後",
@@ -615,7 +655,12 @@
    "size": 10000,
    "price": 72,
    "checked_at": "2026-12-12",
-   "id": "fundingpips-2-step-standard-10000"
+   "id": "fundingpips-2-step-standard-10000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -636,7 +681,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "3 天（每階段；選 3% 每日虧損則無）",
-   "time_limit": "待查",
+   "time_limit": "無（官網：兩階段皆無時間限制；每 30 天需至少完成 1 筆交易）",
    "split": "週結 60%／雙週 80%／隨時申請 100%",
    "split_pct": 80,
    "first_payout": "週結：首筆交易 7 天後；雙週：14 天後",
@@ -650,7 +695,12 @@
    "size": 25000,
    "price": 195,
    "checked_at": "2026-12-12",
-   "id": "fundingpips-2-step-standard-25000"
+   "id": "fundingpips-2-step-standard-25000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -671,7 +721,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "3 天（每階段；選 3% 每日虧損則無）",
-   "time_limit": "待查",
+   "time_limit": "無（官網：兩階段皆無時間限制；每 30 天需至少完成 1 筆交易）",
    "split": "週結 60%／雙週 80%／隨時申請 100%",
    "split_pct": 80,
    "first_payout": "週結：首筆交易 7 天後；雙週：14 天後",
@@ -685,7 +735,12 @@
    "size": 50000,
    "price": 349,
    "checked_at": "2026-12-12",
-   "id": "fundingpips-2-step-standard-50000"
+   "id": "fundingpips-2-step-standard-50000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -706,7 +761,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "3 天（每階段；選 3% 每日虧損則無）",
-   "time_limit": "待查",
+   "time_limit": "無（官網：兩階段皆無時間限制；每 30 天需至少完成 1 筆交易）",
    "split": "週結 60%／雙週 80%／隨時申請 100%",
    "split_pct": 80,
    "first_payout": "週結：首筆交易 7 天後；雙週：14 天後",
@@ -720,7 +775,12 @@
    "size": 100000,
    "price": 652,
    "checked_at": "2026-12-12",
-   "id": "fundingpips-2-step-standard-100000"
+   "id": "fundingpips-2-step-standard-100000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -740,20 +800,36 @@
    "max_pct": 6,
    "dd_type": "dynamic",
    "min_days": "官網：最快 1 天可通過",
-   "time_limit": "待查",
+   "time_limit": "無（官網：無時間限制，但每 60 天需至少下單並平倉一次）",
    "split": "80%（預設設定）",
    "split_pct": 80,
-   "first_payout": "官網：最快 3 天",
-   "payout_freq": "待查",
+   "first_payout": "績效階段開始後最快 3 天（官網）",
+   "payout_freq": "無固定時程，符合條件即可每日／隨時申請（需符合最佳單日 40% 等條件）；最低出金 $100",
    "consistency": "40%",
-   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動",
+   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動；官網說明中心的 E8 One 預設為 6% 目標、3% 每日、4% 動態回撤，此處採首頁設定器預設值（9% 目標、4% 每日、6% 回撤、80% 分潤）",
    "sources": [
-    "https://e8markets.com/"
+    "https://e8markets.com/",
+    "https://help.e8markets.com/en/articles/11775980-e8-one",
+    "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule",
+    "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
    ],
    "size": 10000,
    "price": 88,
    "checked_at": "2026-12-12",
-   "id": "e8-markets-e8-one-10000"
+   "id": "e8-markets-e8-one-10000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.e8markets.com/en/articles/11775980-e8-one",
+     "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule"
+    ],
+    "payout_freq": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast",
+     "https://help.e8markets.com/en/articles/11775980-e8-one"
+    ],
+    "first_payout": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -773,20 +849,36 @@
    "max_pct": 6,
    "dd_type": "dynamic",
    "min_days": "官網：最快 1 天可通過",
-   "time_limit": "待查",
+   "time_limit": "無（官網：無時間限制，但每 60 天需至少下單並平倉一次）",
    "split": "80%（預設設定）",
    "split_pct": 80,
-   "first_payout": "官網：最快 3 天",
-   "payout_freq": "待查",
+   "first_payout": "績效階段開始後最快 3 天（官網）",
+   "payout_freq": "無固定時程，符合條件即可每日／隨時申請（需符合最佳單日 40% 等條件）；最低出金 $100",
    "consistency": "40%",
-   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動",
+   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動；官網說明中心的 E8 One 預設為 6% 目標、3% 每日、4% 動態回撤，此處採首頁設定器預設值（9% 目標、4% 每日、6% 回撤、80% 分潤）",
    "sources": [
-    "https://e8markets.com/"
+    "https://e8markets.com/",
+    "https://help.e8markets.com/en/articles/11775980-e8-one",
+    "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule",
+    "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
    ],
    "size": 25000,
    "price": 188,
    "checked_at": "2026-12-12",
-   "id": "e8-markets-e8-one-25000"
+   "id": "e8-markets-e8-one-25000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.e8markets.com/en/articles/11775980-e8-one",
+     "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule"
+    ],
+    "payout_freq": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast",
+     "https://help.e8markets.com/en/articles/11775980-e8-one"
+    ],
+    "first_payout": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -806,20 +898,36 @@
    "max_pct": 6,
    "dd_type": "dynamic",
    "min_days": "官網：最快 1 天可通過",
-   "time_limit": "待查",
+   "time_limit": "無（官網：無時間限制，但每 60 天需至少下單並平倉一次）",
    "split": "80%（預設設定）",
    "split_pct": 80,
-   "first_payout": "官網：最快 3 天",
-   "payout_freq": "待查",
+   "first_payout": "績效階段開始後最快 3 天（官網）",
+   "payout_freq": "無固定時程，符合條件即可每日／隨時申請（需符合最佳單日 40% 等條件）；最低出金 $100",
    "consistency": "40%",
-   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動",
+   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動；官網說明中心的 E8 One 預設為 6% 目標、3% 每日、4% 動態回撤，此處採首頁設定器預設值（9% 目標、4% 每日、6% 回撤、80% 分潤）",
    "sources": [
-    "https://e8markets.com/"
+    "https://e8markets.com/",
+    "https://help.e8markets.com/en/articles/11775980-e8-one",
+    "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule",
+    "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
    ],
    "size": 50000,
    "price": 288,
    "checked_at": "2026-12-12",
-   "id": "e8-markets-e8-one-50000"
+   "id": "e8-markets-e8-one-50000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.e8markets.com/en/articles/11775980-e8-one",
+     "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule"
+    ],
+    "payout_freq": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast",
+     "https://help.e8markets.com/en/articles/11775980-e8-one"
+    ],
+    "first_payout": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -839,20 +947,36 @@
    "max_pct": 6,
    "dd_type": "dynamic",
    "min_days": "官網：最快 1 天可通過",
-   "time_limit": "待查",
+   "time_limit": "無（官網：無時間限制，但每 60 天需至少下單並平倉一次）",
    "split": "80%（預設設定）",
    "split_pct": 80,
-   "first_payout": "官網：最快 3 天",
-   "payout_freq": "待查",
+   "first_payout": "績效階段開始後最快 3 天（官網）",
+   "payout_freq": "無固定時程，符合條件即可每日／隨時申請（需符合最佳單日 40% 等條件）；最低出金 $100",
    "consistency": "40%",
-   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動",
+   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動；官網說明中心的 E8 One 預設為 6% 目標、3% 每日、4% 動態回撤，此處採首頁設定器預設值（9% 目標、4% 每日、6% 回撤、80% 分潤）",
    "sources": [
-    "https://e8markets.com/"
+    "https://e8markets.com/",
+    "https://help.e8markets.com/en/articles/11775980-e8-one",
+    "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule",
+    "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
    ],
    "size": 100000,
    "price": 488,
    "checked_at": "2026-12-12",
-   "id": "e8-markets-e8-one-100000"
+   "id": "e8-markets-e8-one-100000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.e8markets.com/en/articles/11775980-e8-one",
+     "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule"
+    ],
+    "payout_freq": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast",
+     "https://help.e8markets.com/en/articles/11775980-e8-one"
+    ],
+    "first_payout": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -872,20 +996,36 @@
    "max_pct": 6,
    "dd_type": "dynamic",
    "min_days": "官網：最快 1 天可通過",
-   "time_limit": "待查",
+   "time_limit": "無（官網：無時間限制，但每 60 天需至少下單並平倉一次）",
    "split": "80%（預設設定）",
    "split_pct": 80,
-   "first_payout": "官網：最快 3 天",
-   "payout_freq": "待查",
+   "first_payout": "績效階段開始後最快 3 天（官網）",
+   "payout_freq": "無固定時程，符合條件即可每日／隨時申請（需符合最佳單日 40% 等條件）；最低出金 $100",
    "consistency": "40%",
-   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動",
+   "notes": "回撤與分潤可在官網設定器調整，價格隨之變動；官網說明中心的 E8 One 預設為 6% 目標、3% 每日、4% 動態回撤，此處採首頁設定器預設值（9% 目標、4% 每日、6% 回撤、80% 分潤）",
    "sources": [
-    "https://e8markets.com/"
+    "https://e8markets.com/",
+    "https://help.e8markets.com/en/articles/11775980-e8-one",
+    "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule",
+    "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
    ],
    "size": 200000,
    "price": 798,
    "checked_at": "2026-12-12",
-   "id": "e8-markets-e8-one-200000"
+   "id": "e8-markets-e8-one-200000",
+   "field_sources": {
+    "time_limit": [
+     "https://help.e8markets.com/en/articles/11775980-e8-one",
+     "https://help.e8markets.com/en/articles/9453425-is-there-any-inactivity-rule"
+    ],
+    "payout_freq": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast",
+     "https://help.e8markets.com/en/articles/11775980-e8-one"
+    ],
+    "first_payout": [
+     "https://help.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -906,7 +1046,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "5 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網 Stellar 2-Step 頁：No time limit）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "21 天",
@@ -914,12 +1054,18 @@
    "consistency": "官網列 N/A",
    "notes": "第一筆獎勵時退還報名費",
    "sources": [
-    "https://fundednext.com/cfds"
+    "https://fundednext.com/cfds",
+    "https://fundednext.com/cfds/stellar-2-step"
    ],
    "size": 6000,
    "price": 59.99,
    "checked_at": "2026-12-12",
-   "id": "fundednext-stellar-2-step-6000"
+   "id": "fundednext-stellar-2-step-6000",
+   "field_sources": {
+    "time_limit": [
+     "https://fundednext.com/cfds/stellar-2-step"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -940,7 +1086,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "5 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網 Stellar 2-Step 頁：No time limit）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "21 天",
@@ -948,12 +1094,18 @@
    "consistency": "官網列 N/A",
    "notes": "第一筆獎勵時退還報名費",
    "sources": [
-    "https://fundednext.com/cfds"
+    "https://fundednext.com/cfds",
+    "https://fundednext.com/cfds/stellar-2-step"
    ],
    "size": 15000,
    "price": 119.99,
    "checked_at": "2026-12-12",
-   "id": "fundednext-stellar-2-step-15000"
+   "id": "fundednext-stellar-2-step-15000",
+   "field_sources": {
+    "time_limit": [
+     "https://fundednext.com/cfds/stellar-2-step"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -974,7 +1126,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "5 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網 Stellar 2-Step 頁：No time limit）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "21 天",
@@ -982,12 +1134,18 @@
    "consistency": "官網列 N/A",
    "notes": "第一筆獎勵時退還報名費",
    "sources": [
-    "https://fundednext.com/cfds"
+    "https://fundednext.com/cfds",
+    "https://fundednext.com/cfds/stellar-2-step"
    ],
    "size": 25000,
    "price": 199.99,
    "checked_at": "2026-12-12",
-   "id": "fundednext-stellar-2-step-25000"
+   "id": "fundednext-stellar-2-step-25000",
+   "field_sources": {
+    "time_limit": [
+     "https://fundednext.com/cfds/stellar-2-step"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -1008,7 +1166,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "5 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網 Stellar 2-Step 頁：No time limit）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "21 天",
@@ -1016,12 +1174,18 @@
    "consistency": "官網列 N/A",
    "notes": "第一筆獎勵時退還報名費",
    "sources": [
-    "https://fundednext.com/cfds"
+    "https://fundednext.com/cfds",
+    "https://fundednext.com/cfds/stellar-2-step"
    ],
    "size": 50000,
    "price": 299.99,
    "checked_at": "2026-12-12",
-   "id": "fundednext-stellar-2-step-50000"
+   "id": "fundednext-stellar-2-step-50000",
+   "field_sources": {
+    "time_limit": [
+     "https://fundednext.com/cfds/stellar-2-step"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -1042,7 +1206,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "5 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網 Stellar 2-Step 頁：No time limit）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "21 天",
@@ -1050,12 +1214,18 @@
    "consistency": "官網列 N/A",
    "notes": "第一筆獎勵時退還報名費",
    "sources": [
-    "https://fundednext.com/cfds"
+    "https://fundednext.com/cfds",
+    "https://fundednext.com/cfds/stellar-2-step"
    ],
    "size": 100000,
    "price": 549.99,
    "checked_at": "2026-12-12",
-   "id": "fundednext-stellar-2-step-100000"
+   "id": "fundednext-stellar-2-step-100000",
+   "field_sources": {
+    "time_limit": [
+     "https://fundednext.com/cfds/stellar-2-step"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -1076,7 +1246,7 @@
    "max_pct": 10,
    "dd_type": "static",
    "min_days": "5 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網 Stellar 2-Step 頁：No time limit）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "21 天",
@@ -1084,12 +1254,18 @@
    "consistency": "官網列 N/A",
    "notes": "第一筆獎勵時退還報名費",
    "sources": [
-    "https://fundednext.com/cfds"
+    "https://fundednext.com/cfds",
+    "https://fundednext.com/cfds/stellar-2-step"
    ],
    "size": 200000,
    "price": 1099.99,
    "checked_at": "2026-12-12",
-   "id": "fundednext-stellar-2-step-200000"
+   "id": "fundednext-stellar-2-step-200000",
+   "field_sources": {
+    "time_limit": [
+     "https://fundednext.com/cfds/stellar-2-step"
+    ]
+   }
   },
   {
    "tab": "cfd",
@@ -1643,26 +1819,54 @@
    "daily_pct": null,
    "maxdd": "$1,000",
    "max_pct": 4.0,
-   "price_note": "官網原價；查核時官網有約 90% 折扣碼活動。通過後 PA 啟用費：待查",
+   "price_note": "官網原價；查核時官網有約 90% 折扣活動。通過後須付一次性 PA 啟用費，金額：待查（官網說明頁未公開金額）",
    "dd_type": "trailing_eod",
-   "min_days": "1 天",
-   "time_limit": "評估帳戶 30 天內有效",
-   "split": "100%（官網 EOD 出金說明）",
+   "min_days": "1 天（官網：評估無最少交易日）",
+   "time_limit": "評估帳戶 30 天內有效（官網）；通過後 7 天內須啟用 PA",
+   "split": "100%（官網：核准出金全額發放）",
    "split_pct": 100,
-   "first_payout": "至少 5 個達最低日獲利的交易日",
-   "payout_freq": "最快每週",
-   "consistency": "出金時 50% 一致性規則",
+   "first_payout": "至少 5 個交易日各達最低日獲利 $100（不需連續、無期限）",
+   "payout_freq": "最快每週；每個 PA 最多 6 次出金，每次最低 $500",
+   "consistency": "出金時：單一獲利日不得達自上次出金起總獲利的 50%；評估期不適用",
    "notes": "⚠ 官網註明：服務對象為美國使用者（intended for U.S. users only），其他地區請先確認資格",
    "sources": [
     "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod",
     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
-    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+    "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+    "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
    ],
    "size": 25000,
    "price": 490,
    "checked_at": "2026-12-12",
    "id": "apex-trader-funding-eod-trail（standard）-25000",
-   "hidden": true
+   "hidden": true,
+   "field_sources": {
+    "price_note": [
+     "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "first_payout": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "payout_freq": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "consistency": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ],
+    "time_limit": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "split": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "min_days": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1679,26 +1883,54 @@
    "daily_pct": null,
    "maxdd": "$2,000",
    "max_pct": 4.0,
-   "price_note": "官網原價；查核時官網有約 90% 折扣碼活動。通過後 PA 啟用費：待查",
+   "price_note": "官網原價；查核時官網有約 90% 折扣活動。通過後須付一次性 PA 啟用費，金額：待查（官網說明頁未公開金額）",
    "dd_type": "trailing_eod",
-   "min_days": "1 天",
-   "time_limit": "評估帳戶 30 天內有效",
-   "split": "100%（官網 EOD 出金說明）",
+   "min_days": "1 天（官網：評估無最少交易日）",
+   "time_limit": "評估帳戶 30 天內有效（官網）；通過後 7 天內須啟用 PA",
+   "split": "100%（官網：核准出金全額發放）",
    "split_pct": 100,
-   "first_payout": "至少 5 個達最低日獲利的交易日",
-   "payout_freq": "最快每週",
-   "consistency": "出金時 50% 一致性規則",
+   "first_payout": "至少 5 個交易日各達最低日獲利 $250（不需連續、無期限）",
+   "payout_freq": "最快每週；每個 PA 最多 6 次出金，每次最低 $500",
+   "consistency": "出金時：單一獲利日不得達自上次出金起總獲利的 50%；評估期不適用",
    "notes": "⚠ 官網註明：服務對象為美國使用者（intended for U.S. users only），其他地區請先確認資格",
    "sources": [
     "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod",
     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
-    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+    "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+    "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
    ],
    "size": 50000,
    "price": 599,
    "checked_at": "2026-12-12",
    "id": "apex-trader-funding-eod-trail（standard）-50000",
-   "hidden": true
+   "hidden": true,
+   "field_sources": {
+    "price_note": [
+     "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "first_payout": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "payout_freq": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "consistency": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ],
+    "time_limit": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "split": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "min_days": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1715,26 +1947,54 @@
    "daily_pct": null,
    "maxdd": "$3,000",
    "max_pct": 3.0,
-   "price_note": "官網原價；查核時官網有約 90% 折扣碼活動。通過後 PA 啟用費：待查",
+   "price_note": "官網原價；查核時官網有約 90% 折扣活動。通過後須付一次性 PA 啟用費，金額：待查（官網說明頁未公開金額）",
    "dd_type": "trailing_eod",
-   "min_days": "1 天",
-   "time_limit": "評估帳戶 30 天內有效",
-   "split": "100%（官網 EOD 出金說明）",
+   "min_days": "1 天（官網：評估無最少交易日）",
+   "time_limit": "評估帳戶 30 天內有效（官網）；通過後 7 天內須啟用 PA",
+   "split": "100%（官網：核准出金全額發放）",
    "split_pct": 100,
-   "first_payout": "至少 5 個達最低日獲利的交易日",
-   "payout_freq": "最快每週",
-   "consistency": "出金時 50% 一致性規則",
+   "first_payout": "至少 5 個交易日各達最低日獲利 $300（不需連續、無期限）",
+   "payout_freq": "最快每週；每個 PA 最多 6 次出金，每次最低 $500",
+   "consistency": "出金時：單一獲利日不得達自上次出金起總獲利的 50%；評估期不適用",
    "notes": "⚠ 官網註明：服務對象為美國使用者（intended for U.S. users only），其他地區請先確認資格",
    "sources": [
     "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod",
     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
-    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+    "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+    "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
    ],
    "size": 100000,
    "price": 1190,
    "checked_at": "2026-12-12",
    "id": "apex-trader-funding-eod-trail（standard）-100000",
-   "hidden": true
+   "hidden": true,
+   "field_sources": {
+    "price_note": [
+     "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "first_payout": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "payout_freq": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "consistency": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ],
+    "time_limit": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "split": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "min_days": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1751,26 +2011,54 @@
    "daily_pct": null,
    "maxdd": "$4,000",
    "max_pct": 2.67,
-   "price_note": "官網原價；查核時官網有約 90% 折扣碼活動。通過後 PA 啟用費：待查",
+   "price_note": "官網原價；查核時官網有約 90% 折扣活動。通過後須付一次性 PA 啟用費，金額：待查（官網說明頁未公開金額）",
    "dd_type": "trailing_eod",
-   "min_days": "1 天",
-   "time_limit": "評估帳戶 30 天內有效",
-   "split": "100%（官網 EOD 出金說明）",
+   "min_days": "1 天（官網：評估無最少交易日）",
+   "time_limit": "評估帳戶 30 天內有效（官網）；通過後 7 天內須啟用 PA",
+   "split": "100%（官網：核准出金全額發放）",
    "split_pct": 100,
-   "first_payout": "至少 5 個達最低日獲利的交易日",
-   "payout_freq": "最快每週",
-   "consistency": "出金時 50% 一致性規則",
+   "first_payout": "至少 5 個交易日各達最低日獲利 $350（不需連續、無期限）",
+   "payout_freq": "最快每週；每個 PA 最多 6 次出金，每次最低 $500",
+   "consistency": "出金時：單一獲利日不得達自上次出金起總獲利的 50%；評估期不適用",
    "notes": "⚠ 官網註明：服務對象為美國使用者（intended for U.S. users only），其他地區請先確認資格",
    "sources": [
     "https://apextraderfunding.com/?picker_balance=50k&picker_fee=standard&picker_type=trail-eod",
     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
-    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+    "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+    "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
    ],
    "size": 150000,
    "price": 2190,
    "checked_at": "2026-12-12",
    "id": "apex-trader-funding-eod-trail（standard）-150000",
-   "hidden": true
+   "hidden": true,
+   "field_sources": {
+    "price_note": [
+     "https://apextraderfunding.com/help-center/billing/pa-activation-process-deadline-explained/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "first_payout": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "payout_freq": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "consistency": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ],
+    "time_limit": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+     "https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/"
+    ],
+    "split": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/"
+    ],
+    "min_days": [
+     "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1787,23 +2075,38 @@
    "daily_pct": null,
    "maxdd": "$1,000",
    "max_pct": 4.0,
-   "price_note": "月費，通過後停止扣款；PRO 啟用費：待查；查核時官網有 40% 折扣活動",
+   "price_note": "月費，通過後停止扣款；PRO 啟用費一次性 $130（官網：特定優惠碼下免收）；查核時官網有 40% 折扣活動",
    "dd_type": "trailing_eod",
    "min_days": "3 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網：可自行決定完成時間，但至少需 3 個交易日）",
    "split": "PRO 80%／PRO+ 90%",
    "split_pct": 80,
    "first_payout": "官網：PRO 第一天起可每日出金",
    "payout_freq": "每日",
-   "consistency": "評估期：待查；Funded：無",
+   "consistency": "評估期：最佳單日須低於淨獲利 50%；Funded：無",
    "notes": "EOD 方案每日虧損在起始餘額以上為軟性暫停、以下為失敗；PRO 每日獲利上限 $5,000",
    "sources": [
-    "https://takeprofittrader.com/blog/plans"
+    "https://takeprofittrader.com/blog/plans",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent"
    ],
    "size": 25000,
    "price": 160,
    "checked_at": "2026-12-12",
-   "id": "take-profit-trader-test（eod-方案）-25000"
+   "id": "take-profit-trader-test（eod-方案）-25000",
+   "field_sources": {
+    "price_note": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+     "https://takeprofittrader.com/blog/plans"
+    ],
+    "time_limit": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent"
+    ],
+    "consistency": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1820,23 +2123,38 @@
    "daily_pct": null,
    "maxdd": "$2,000",
    "max_pct": 4.0,
-   "price_note": "月費，通過後停止扣款；PRO 啟用費：待查；查核時官網有 40% 折扣活動",
+   "price_note": "月費，通過後停止扣款；PRO 啟用費一次性 $130（官網：特定優惠碼下免收）；查核時官網有 40% 折扣活動",
    "dd_type": "trailing_eod",
    "min_days": "3 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網：可自行決定完成時間，但至少需 3 個交易日）",
    "split": "PRO 80%／PRO+ 90%",
    "split_pct": 80,
    "first_payout": "官網：PRO 第一天起可每日出金",
    "payout_freq": "每日",
-   "consistency": "評估期：待查；Funded：無",
+   "consistency": "評估期：最佳單日須低於淨獲利 50%；Funded：無",
    "notes": "EOD 方案每日虧損在起始餘額以上為軟性暫停、以下為失敗；PRO 每日獲利上限 $5,000",
    "sources": [
-    "https://takeprofittrader.com/blog/plans"
+    "https://takeprofittrader.com/blog/plans",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent"
    ],
    "size": 50000,
    "price": 209,
    "checked_at": "2026-12-12",
-   "id": "take-profit-trader-test（eod-方案）-50000"
+   "id": "take-profit-trader-test（eod-方案）-50000",
+   "field_sources": {
+    "price_note": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+     "https://takeprofittrader.com/blog/plans"
+    ],
+    "time_limit": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent"
+    ],
+    "consistency": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1853,23 +2171,85 @@
    "daily_pct": null,
    "maxdd": "$4,500",
    "max_pct": 3.0,
-   "price_note": "月費，通過後停止扣款；PRO 啟用費：待查；查核時官網有 40% 折扣活動",
+   "price_note": "月費，通過後停止扣款；PRO 啟用費一次性 $130（官網：特定優惠碼下免收）；查核時官網有 40% 折扣活動",
    "dd_type": "trailing_eod",
    "min_days": "3 天",
-   "time_limit": "待查",
+   "time_limit": "無（官網：可自行決定完成時間，但至少需 3 個交易日）",
    "split": "PRO 80%／PRO+ 90%",
    "split_pct": 80,
    "first_payout": "官網：PRO 第一天起可每日出金",
    "payout_freq": "每日",
-   "consistency": "評估期：待查；Funded：無",
+   "consistency": "評估期：最佳單日須低於淨獲利 50%；Funded：無",
    "notes": "EOD 方案每日虧損在起始餘額以上為軟性暫停、以下為失敗；PRO 每日獲利上限 $5,000",
    "sources": [
-    "https://takeprofittrader.com/blog/plans"
+    "https://takeprofittrader.com/blog/plans",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent"
    ],
    "size": 150000,
    "price": 499,
    "checked_at": "2026-12-12",
-   "id": "take-profit-trader-test（eod-方案）-150000"
+   "id": "take-profit-trader-test（eod-方案）-150000",
+   "field_sources": {
+    "price_note": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+     "https://takeprofittrader.com/blog/plans"
+    ],
+    "time_limit": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent"
+    ],
+    "consistency": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications"
+    ]
+   }
+  },
+  {
+   "tab": "futures",
+   "firm": "Tradeify",
+   "program": "Select（40% 一致性）",
+   "phases": 1,
+   "currency": "USD",
+   "billing": "一次性",
+   "targets": [
+    "$1,500"
+   ],
+   "target_pct": 6.0,
+   "daily": "評估期無",
+   "daily_pct": null,
+   "maxdd": "$1,000",
+   "max_pct": 4.0,
+   "price_note": "官方說明中心價目表",
+   "dd_type": "trailing_eod",
+   "min_days": "3 天（40% 一致性）",
+   "time_limit": "待查（官網未公開）",
+   "split": "90%",
+   "split_pct": 90,
+   "first_payout": "選 Select Flex：每 5 個獲利日",
+   "payout_freq": "Flex 每 5 個獲利日；或改選 Daily（有每日虧損與緩衝要求）",
+   "consistency": "評估期 40%（可選 30%／50%）；Funded Flex 無",
+   "notes": "通過後須在 Flex 與 Daily 兩種出金方式擇一；無啟用費",
+   "sources": [
+    "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+    "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference",
+    "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+   ],
+   "size": 25000,
+   "price": 109,
+   "checked_at": "2026-12-12",
+   "id": "tradeify-select（40%-一致性）-25000",
+   "field_sources": {
+    "price": [
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ],
+    "price_note": [
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ],
+    "time_limit": [
+     "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1886,10 +2266,10 @@
    "daily_pct": null,
    "maxdd": "$2,000",
    "max_pct": 4.0,
-   "price_note": "官方說明中心價目表；25K 價格未在價目摘要中查到，故未列入",
+   "price_note": "官方說明中心價目表",
    "dd_type": "trailing_eod",
    "min_days": "3 天（40% 一致性）",
-   "time_limit": "待查",
+   "time_limit": "待查（官網未公開）",
    "split": "90%",
    "split_pct": 90,
    "first_payout": "選 Select Flex：每 5 個獲利日",
@@ -1904,7 +2284,16 @@
    "size": 50000,
    "price": 174,
    "checked_at": "2026-12-12",
-   "id": "tradeify-select（40%-一致性）-50000"
+   "id": "tradeify-select（40%-一致性）-50000",
+   "field_sources": {
+    "price_note": [
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ],
+    "time_limit": [
+     "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1921,10 +2310,10 @@
    "daily_pct": null,
    "maxdd": "$3,000",
    "max_pct": 3.0,
-   "price_note": "官方說明中心價目表；25K 價格未在價目摘要中查到，故未列入",
+   "price_note": "官方說明中心價目表",
    "dd_type": "trailing_eod",
    "min_days": "3 天（40% 一致性）",
-   "time_limit": "待查",
+   "time_limit": "待查（官網未公開）",
    "split": "90%",
    "split_pct": 90,
    "first_payout": "選 Select Flex：每 5 個獲利日",
@@ -1939,7 +2328,16 @@
    "size": 100000,
    "price": 265,
    "checked_at": "2026-12-12",
-   "id": "tradeify-select（40%-一致性）-100000"
+   "id": "tradeify-select（40%-一致性）-100000",
+   "field_sources": {
+    "price_note": [
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ],
+    "time_limit": [
+     "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1956,10 +2354,10 @@
    "daily_pct": null,
    "maxdd": "$4,500",
    "max_pct": 3.0,
-   "price_note": "官方說明中心價目表；25K 價格未在價目摘要中查到，故未列入",
+   "price_note": "官方說明中心價目表",
    "dd_type": "trailing_eod",
    "min_days": "3 天（40% 一致性）",
-   "time_limit": "待查",
+   "time_limit": "待查（官網未公開）",
    "split": "90%",
    "split_pct": 90,
    "first_payout": "選 Select Flex：每 5 個獲利日",
@@ -1974,7 +2372,16 @@
    "size": 150000,
    "price": 369,
    "checked_at": "2026-12-12",
-   "id": "tradeify-select（40%-一致性）-150000"
+   "id": "tradeify-select（40%-一致性）-150000",
+   "field_sources": {
+    "price_note": [
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ],
+    "time_limit": [
+     "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+     "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -1991,16 +2398,16 @@
    "daily_pct": null,
    "maxdd": "$2,000",
    "max_pct": 4.0,
-   "price_note": "$50K 為官網原價（查核時促銷價 $159）；$100K、$150K 價格待查",
+   "price_note": "官網原價；查核時促銷價 $159（以結帳為準）。官網：無啟用費",
    "dd_type": "trailing_eod",
    "min_days": "2 天",
-   "time_limit": "待查",
+   "time_limit": "待查（官網未公開評估期天數上限）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "Sim Funded 首筆交易 14 天後且達緩衝",
    "payout_freq": "雙週",
    "consistency": "評估期 50%；Funded 無",
-   "notes": "無啟用費；首次出金後最大虧損鎖定於起始餘額 +$100",
+   "notes": "首次出金後最大虧損鎖定於起始餘額 +$100；官網 Pro 頁註明帳戶需每 7 個日曆日至少交易一次以維持有效",
    "sources": [
     "https://myfundedfutures.com/plans/pro",
     "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"
@@ -2008,7 +2415,16 @@
    "size": 50000,
    "price": 265,
    "checked_at": "2026-12-12",
-   "id": "my-funded-futures-pro-50000"
+   "id": "my-funded-futures-pro-50000",
+   "field_sources": {
+    "price_note": [
+     "https://myfundedfutures.com/plans/pro"
+    ],
+    "time_limit": [
+     "https://myfundedfutures.com/plans/pro",
+     "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -2025,24 +2441,36 @@
    "daily_pct": null,
    "maxdd": "$3,000",
    "max_pct": 3.0,
-   "price_note": "$50K 為官網原價（查核時促銷價 $159）；$100K、$150K 價格待查",
+   "price_note": "官網原價；查核時促銷價 $241（以結帳為準）。官網：無啟用費",
    "dd_type": "trailing_eod",
    "min_days": "2 天",
-   "time_limit": "待查",
+   "time_limit": "待查（官網未公開評估期天數上限）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "Sim Funded 首筆交易 14 天後且達緩衝",
    "payout_freq": "雙週",
    "consistency": "評估期 50%；Funded 無",
-   "notes": "無啟用費；首次出金後最大虧損鎖定於起始餘額 +$100",
+   "notes": "首次出金後最大虧損鎖定於起始餘額 +$100；官網 Pro 頁註明帳戶需每 7 個日曆日至少交易一次以維持有效",
    "sources": [
     "https://myfundedfutures.com/plans/pro",
     "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"
    ],
    "size": 100000,
-   "price": null,
+   "price": 401,
    "checked_at": "2026-12-12",
-   "id": "my-funded-futures-pro-100000"
+   "id": "my-funded-futures-pro-100000",
+   "field_sources": {
+    "price": [
+     "https://myfundedfutures.com/plans/pro"
+    ],
+    "price_note": [
+     "https://myfundedfutures.com/plans/pro"
+    ],
+    "time_limit": [
+     "https://myfundedfutures.com/plans/pro",
+     "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -2059,24 +2487,36 @@
    "daily_pct": null,
    "maxdd": "$4,500",
    "max_pct": 3.0,
-   "price_note": "$50K 為官網原價（查核時促銷價 $159）；$100K、$150K 價格待查",
+   "price_note": "官網原價；查核時促銷價 $334（以結帳為準）。官網：無啟用費",
    "dd_type": "trailing_eod",
    "min_days": "2 天",
-   "time_limit": "待查",
+   "time_limit": "待查（官網未公開評估期天數上限）",
    "split": "80%",
    "split_pct": 80,
    "first_payout": "Sim Funded 首筆交易 14 天後且達緩衝",
    "payout_freq": "雙週",
    "consistency": "評估期 50%；Funded 無",
-   "notes": "無啟用費；首次出金後最大虧損鎖定於起始餘額 +$100",
+   "notes": "首次出金後最大虧損鎖定於起始餘額 +$100；官網 Pro 頁註明帳戶需每 7 個日曆日至少交易一次以維持有效",
    "sources": [
     "https://myfundedfutures.com/plans/pro",
     "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"
    ],
    "size": 150000,
-   "price": null,
+   "price": 557,
    "checked_at": "2026-12-12",
-   "id": "my-funded-futures-pro-150000"
+   "id": "my-funded-futures-pro-150000",
+   "field_sources": {
+    "price": [
+     "https://myfundedfutures.com/plans/pro"
+    ],
+    "price_note": [
+     "https://myfundedfutures.com/plans/pro"
+    ],
+    "time_limit": [
+     "https://myfundedfutures.com/plans/pro",
+     "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -2095,22 +2535,50 @@
    "max_pct": 4.0,
    "price_note": "官網首頁 Pro 方案預設設定原價；選項不同價格可能不同",
    "dd_type": "trailing_eod",
-   "min_days": "待查",
-   "time_limit": "待查",
-   "split": "待查",
-   "split_pct": null,
-   "first_payout": "待查",
-   "payout_freq": "待查",
-   "consistency": "待查",
-   "notes": "官網：無月費、無 Funded 啟用費",
+   "min_days": "評估期：官網稱可在 1 個交易日內通過",
+   "time_limit": "無（官網：評估帳戶可自行決定完成時間）",
+   "split": "90%",
+   "split_pct": 90,
+   "first_payout": "無固定出金窗口，達條件即可申請：兩次出金間獲利 ≥ $250、餘額超過緩衝 $26,100、一致性 40%",
+   "payout_freq": "無固定窗口；每次出金後條件重置（每日虧損限制開啟時可盤中申請）",
+   "consistency": "Funded 出金：最大單日獲利 ≤ 該出金週期總獲利 40%；評估期官網評估頁未列",
+   "notes": "官網：無月費、無 Funded 啟用費；最低出金 $500；單次出金上限第 1 次 $1,000、第 2 次起 $1,500。官網評估頁 25K 每日虧損欄寫「None」、首頁設定器顯示 $600，以官網為準",
    "sources": [
-    "https://lucidtrading.com/"
+    "https://lucidtrading.com/",
+    "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+    "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+    "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization",
+    "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+    "https://support.lucidtrading.com/en/articles/12890069-lucidpro-funded-account"
    ],
    "size": 25000,
    "price": 116,
    "checked_at": "2026-12-12",
    "id": "lucid-trading-lucidpro-25000",
-   "data_note": "資料較少，以官網為準"
+   "data_note": "資料較少，以官網為準",
+   "field_sources": {
+    "min_days": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "time_limit": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "split": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "first_payout": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "payout_freq": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization"
+    ],
+    "consistency": [
+     "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -2129,22 +2597,50 @@
    "max_pct": 4.0,
    "price_note": "官網首頁 Pro 方案預設設定原價；選項不同價格可能不同",
    "dd_type": "trailing_eod",
-   "min_days": "待查",
-   "time_limit": "待查",
-   "split": "待查",
-   "split_pct": null,
-   "first_payout": "待查",
-   "payout_freq": "待查",
-   "consistency": "待查",
-   "notes": "官網：無月費、無 Funded 啟用費",
+   "min_days": "評估期：官網稱可在 1 個交易日內通過",
+   "time_limit": "無（官網：評估帳戶可自行決定完成時間）",
+   "split": "90%",
+   "split_pct": 90,
+   "first_payout": "無固定出金窗口，達條件即可申請：兩次出金間獲利 ≥ $500、餘額超過緩衝 $52,100、一致性 40%",
+   "payout_freq": "無固定窗口；每次出金後條件重置（每日虧損限制開啟時可盤中申請）",
+   "consistency": "Funded 出金：最大單日獲利 ≤ 該出金週期總獲利 40%；評估期官網評估頁未列",
+   "notes": "官網：無月費、無 Funded 啟用費；最低出金 $500；單次出金上限第 1 次 $2,000、第 2 次起 $2,500",
    "sources": [
-    "https://lucidtrading.com/"
+    "https://lucidtrading.com/",
+    "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+    "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+    "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization",
+    "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+    "https://support.lucidtrading.com/en/articles/12890069-lucidpro-funded-account"
    ],
    "size": 50000,
    "price": 180,
    "checked_at": "2026-12-12",
    "id": "lucid-trading-lucidpro-50000",
-   "data_note": "資料較少，以官網為準"
+   "data_note": "資料較少，以官網為準",
+   "field_sources": {
+    "min_days": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "time_limit": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "split": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "first_payout": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "payout_freq": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization"
+    ],
+    "consistency": [
+     "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -2163,22 +2659,50 @@
    "max_pct": 3.0,
    "price_note": "官網首頁 Pro 方案預設設定原價；選項不同價格可能不同",
    "dd_type": "trailing_eod",
-   "min_days": "待查",
-   "time_limit": "待查",
-   "split": "待查",
-   "split_pct": null,
-   "first_payout": "待查",
-   "payout_freq": "待查",
-   "consistency": "待查",
-   "notes": "官網：無月費、無 Funded 啟用費",
+   "min_days": "評估期：官網稱可在 1 個交易日內通過",
+   "time_limit": "無（官網：評估帳戶可自行決定完成時間）",
+   "split": "90%",
+   "split_pct": 90,
+   "first_payout": "無固定出金窗口，達條件即可申請：兩次出金間獲利 ≥ $750、餘額超過緩衝 $103,100、一致性 40%",
+   "payout_freq": "無固定窗口；每次出金後條件重置（每日虧損限制開啟時可盤中申請）",
+   "consistency": "Funded 出金：最大單日獲利 ≤ 該出金週期總獲利 40%；評估期官網評估頁未列",
+   "notes": "官網：無月費、無 Funded 啟用費；最低出金 $500；單次出金上限第 1 次 $2,500、第 2 次起 $3,000",
    "sources": [
-    "https://lucidtrading.com/"
+    "https://lucidtrading.com/",
+    "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+    "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+    "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization",
+    "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+    "https://support.lucidtrading.com/en/articles/12890069-lucidpro-funded-account"
    ],
    "size": 100000,
    "price": 272,
    "checked_at": "2026-12-12",
    "id": "lucid-trading-lucidpro-100000",
-   "data_note": "資料較少，以官網為準"
+   "data_note": "資料較少，以官網為準",
+   "field_sources": {
+    "min_days": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "time_limit": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "split": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "first_payout": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "payout_freq": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization"
+    ],
+    "consistency": [
+     "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ]
+   }
   },
   {
    "tab": "futures",
@@ -2197,22 +2721,50 @@
    "max_pct": 3.0,
    "price_note": "官網首頁 Pro 方案預設設定原價；選項不同價格可能不同",
    "dd_type": "trailing_eod",
-   "min_days": "待查",
-   "time_limit": "待查",
-   "split": "待查",
-   "split_pct": null,
-   "first_payout": "待查",
-   "payout_freq": "待查",
-   "consistency": "待查",
-   "notes": "官網：無月費、無 Funded 啟用費",
+   "min_days": "評估期：官網稱可在 1 個交易日內通過",
+   "time_limit": "無（官網：評估帳戶可自行決定完成時間）",
+   "split": "90%",
+   "split_pct": 90,
+   "first_payout": "無固定出金窗口，達條件即可申請：兩次出金間獲利 ≥ $1,000、餘額超過緩衝 $154,600、一致性 40%",
+   "payout_freq": "無固定窗口；每次出金後條件重置（每日虧損限制開啟時可盤中申請）",
+   "consistency": "Funded 出金：最大單日獲利 ≤ 該出金週期總獲利 40%；評估期官網評估頁未列",
+   "notes": "官網：無月費、無 Funded 啟用費；最低出金 $500；單次出金上限第 1 次 $3,000、第 2 次起 $3,500",
    "sources": [
-    "https://lucidtrading.com/"
+    "https://lucidtrading.com/",
+    "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+    "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+    "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization",
+    "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+    "https://support.lucidtrading.com/en/articles/12890069-lucidpro-funded-account"
    ],
    "size": 150000,
    "price": 365,
    "checked_at": "2026-12-12",
    "id": "lucid-trading-lucidpro-150000",
-   "data_note": "資料較少，以官網為準"
+   "data_note": "資料較少，以官網為準",
+   "field_sources": {
+    "min_days": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "time_limit": [
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ],
+    "split": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "first_payout": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts"
+    ],
+    "payout_freq": [
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization"
+    ],
+    "consistency": [
+     "https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage",
+     "https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts",
+     "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account"
+    ]
+   }
   }
  ],
  "fx": {
@@ -2223,5 +2775,10 @@
   "source_name": "歐洲央行參考匯率（euro foreign exchange reference rates）",
   "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
   "note": "僅用於價格排序與價格篩選；卡片仍顯示原幣別價格"
+ },
+ "round3": {
+  "checked_at": "2026-12-12",
+  "tbd_before": 69,
+  "tbd_after": 16
  }
 }

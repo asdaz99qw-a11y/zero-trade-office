@@ -57,6 +57,8 @@
     var isFav=fav.indexOf(p.id)>=0,inCmp=state.compare.indexOf(p.id)>=0;
     var tgt=(p.targets||[]).map(function(t,i){return (p.targets.length>1?('第'+(i+1)+'階段 '):'')+esc(t);}).join('／');
     var srcs=(p.sources||[]).map(function(u){var c=cleanUrl(u);return '<a href="'+esc(c)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(host(c)+new URL(c).pathname)+'</a>';}).join('<br>');
+    var FL={price:'價格',price_note:'價格說明',min_days:'最少交易天數',time_limit:'時間限制',split:'分潤比例',first_payout:'首次出金',payout_freq:'出金頻率',consistency:'一致性規則'};
+    var fsrc=Object.keys(p.field_sources||{}).map(function(k){return '<div class="fs"><b>'+esc(FL[k]||k)+'</b>：'+p.field_sources[k].map(function(u){var c=cleanUrl(u);return '<a href="'+esc(c)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(host(c)+new URL(c).pathname)+'</a>';}).join('、')+'</div>';}).join('');
     var alert=/U\.S\. users only/.test(p.notes||'');
     return '<article class="card'+(inCmp?' sel':'')+'" data-id="'+esc(p.id)+'">'+
       '<div class="c-top"><div><div class="firm">'+esc(p.firm)+'</div><div class="prog">'+esc(p.program)+(p.phases?(' · '+(p.phases===1?'一階段':'兩階段')):'')+'</div></div>'+
@@ -75,7 +77,7 @@
         '<dt>首次出金</dt><dd>'+val(p.first_payout)+'</dd>'+
         '<dt>出金頻率</dt><dd>'+val(p.payout_freq)+'</dd></dl>'+
       (p.data_note?'<div class="note datanote">'+esc(p.data_note)+'</div>':'')+(p.notes?'<div class="note'+(alert?' alert':'')+'">'+esc(p.notes)+'</div>':'')+
-      '<div class="src">官網來源（查核日期 '+esc(p.checked_at)+'，台北時間）：<br>'+srcs+'</div>'+
+      '<div class="src">官網來源（查核日期 '+esc(p.checked_at)+'，台北時間）：<br>'+srcs+(fsrc?'<details class="fsrc"><summary>各欄位來源</summary>'+fsrc+'</details>':'')+'</div>'+
       '<div class="c-actions"><button class="btn cmpbtn" type="button" data-cmp="'+esc(p.id)+'" aria-pressed="'+inCmp+'">'+(inCmp?'✓ 已加入比較':'加入比較')+'</button></div>'+
     '</article>';
   }
