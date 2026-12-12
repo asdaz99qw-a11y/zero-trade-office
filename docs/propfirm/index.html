@@ -1,11 +1,44 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070606">
-<meta name="description" content="零界 Ø TRADE 自營商方案比較工具：依帳戶規模查看風控規則與出金條件，CFD 與期貨分開比較。資料逐筆附官網來源與查核日期。">
-<title>自營商方案比較工具｜零界 Ø TRADE</title>
+<meta name="description" content="零界自營商方案比較工具：分成 CFD 與期貨兩個分頁，可依帳戶規模篩選，對照每日回撤、最大回撤、獲利目標、分潤與出金條件，並排比較並收藏。資料整理自各家官網，附查核日期。">
+<meta name="robots" content="index,follow">
+<title>自營商比較工具｜FTMO、FundedNext、Topstep 等 CFD 與期貨考試方案比較｜零界 Ø TRADE</title>
+<link rel="canonical" href="https://asdaz99qw-a11y.github.io/zero-trade-office/propfirm/">
+<meta property="og:title" content="自營商比較工具｜FTMO、FundedNext、Topstep 等 CFD 與期貨考試方案比較｜零界 Ø TRADE">
+<meta property="og:description" content="零界自營商方案比較工具：分成 CFD 與期貨兩個分頁，可依帳戶規模篩選，對照每日回撤、最大回撤、獲利目標、分潤與出金條件，並排比較並收藏。資料整理自各家官網，附查核日期。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asdaz99qw-a11y.github.io/zero-trade-office/propfirm/">
+<meta property="og:image" content="https://asdaz99qw-a11y.github.io/zero-trade-office/propfirm/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="零界 Ø TRADE 自營商方案比較工具">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="零界 Ø TRADE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="自營商比較工具｜FTMO、FundedNext、Topstep 等 CFD 與期貨考試方案比較｜零界 Ø TRADE">
+<meta name="twitter:description" content="零界自營商方案比較工具：分成 CFD 與期貨兩個分頁，可依帳戶規模篩選，對照每日回撤、最大回撤、獲利目標、分潤與出金條件，並排比較並收藏。資料整理自各家官網，附查核日期。">
+<meta name="twitter:image" content="https://asdaz99qw-a11y.github.io/zero-trade-office/propfirm/og.png">
+<!-- GOOGLE_SITE_VERIFICATION: 在這一行下方貼上 <meta name="google-site-verification" content="..."> -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "自營商方案比較工具",
+  "url": "https://asdaz99qw-a11y.github.io/zero-trade-office/propfirm/",
+  "description": "零界自營商方案比較工具：分成 CFD 與期貨兩個分頁，可依帳戶規模篩選，對照每日回撤、最大回撤、獲利目標、分潤與出金條件，並排比較並收藏。資料整理自各家官網，附查核日期。",
+  "inLanguage": "zh-Hant",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "image": "https://asdaz99qw-a11y.github.io/zero-trade-office/propfirm/og.png",
+  "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "零界 Ø TRADE"}
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23100d08'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23D4AF37' font-family='sans-serif'%3E%C3%98%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +52,15 @@
     <h1>自營商方案比較工具</h1>
     <p class="lead">三個步驟看懂一個方案：先定帳戶大小，再看會讓你出局的風控線，最後比拿到錢的條件。</p>
     <p class="warn" role="note">⚠ 費用以官網結帳為準，非投資建議。本頁不含任何推薦或分潤連結，資料逐筆標註官網來源與查核日期。</p>
+    <section class="disclaimer" aria-label="免責聲明">
+      <h2 class="disc-title">免責聲明</h2>
+      <ul>
+        <li>資料整理自各家官網，查核日期如卡片所示，實際規則以官網為準。</li>
+        <li>本工具僅供教育與比較參考，不構成任何投資建議。</li>
+        <li>零界與所列公司沒有合作或推薦關係，也沒有放推薦連結。</li>
+        <li>自營商考試和交易都有虧損風險。</li>
+      </ul>
+    </section>
   </div>
 </header>
 
@@ -80,6 +122,26 @@
   <button id="trayGo" class="btn" type="button">開始比較</button>
   <button id="trayClear" class="btn ghost" type="button">清除</button>
 </div>
+
+<noscript><p class="wrap noscript">這個比較工具需要開啟 JavaScript 才能篩選與比較方案；下方「關於這個比較工具」仍可直接閱讀。</p></noscript>
+
+<section class="wrap about" id="about">
+  <h2>關於這個比較工具</h2>
+  <p>這是零界 Ø TRADE 整理的自營商方案比較工具，把各家自營商考試方案的費用與規則放在同一頁，方便逐項對照。</p>
+  <ul>
+    <li>分成「CFD 型」與「期貨型」兩個分頁，兩類方案分開比較。</li>
+    <li>可以依帳戶規模篩選，也能依階段數、最大回撤類型、價格上限與公司篩選，並依價格、分潤比例等排序。</li>
+    <li>每個方案列出費用、獲利目標、每日回撤、最大回撤、最少交易天數、時間限制、分潤比例、首次出金、出金頻率與一致性規則。</li>
+    <li>勾選「加入比較」後，可以把 2 到 4 個方案並排比較。</li>
+    <li>可以把方案加入收藏，收藏存在目前使用的瀏覽器裡。</li>
+  </ul>
+  <p>目前收錄的公司（以頁面資料為準）：</p>
+  <ul>
+    <li>CFD 型：Alpha Capital、Blue Guardian、E8 Markets、FTMO、FundedNext、FundingPips、The5ers。</li>
+    <li>期貨型：Lucid Trading、My Funded Futures、Take Profit Trader、Topstep、Tradeify。</li>
+  </ul>
+  <p>資料整理自各家自營商的官網或官方說明中心，每張卡片附上來源連結與查核日期（台北時間）。官方沒有公開的欄位標示「待查」。費用以官網結帳為準，本工具僅供教育與比較參考，不構成任何投資建議。</p>
+</section>
 
 <footer class="foot">
   <div class="wrap">
